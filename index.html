@@ -166,6 +166,30 @@ details.rev[open] summary:after{content:"▴"}
 .why{font-size:15px;color:var(--ink-soft);margin-top:4px}
 .skilltag{font-size:12px;font-weight:800;background:#F1ECFF;color:var(--purple);border-radius:99px;padding:1px 8px;margin-left:6px;white-space:nowrap}
 
+.pn{display:inline-grid;place-items:center;min-width:24px;height:24px;border-radius:50%;background:var(--accent);color:#fff;font:800 12px "Nunito",sans-serif;margin-right:8px;vertical-align:2px;padding:0 4px}
+.brand em{font-style:normal;color:var(--ink-soft);font-weight:600}
+.levels{display:grid;grid-template-columns:1fr 1fr;gap:20px;max-width:920px;margin:6px auto 60px}
+.lvcard{background:#fff;border:3px solid var(--ink);border-radius:24px;padding:22px 24px;box-shadow:var(--shadow);display:flex;flex-direction:column;gap:6px;border-top:10px solid var(--lc)}
+.lvcard .badge{align-self:flex-start;color:#fff;border-radius:99px;padding:3px 12px;font-weight:800;font-size:13px}
+.lvcard h2{font-size:34px}.lvcard h2 span{color:var(--lc)}
+.lvcard p{margin:.2em 0}
+.lvcard .status{font-weight:800;font-size:15px;margin:6px 0 10px}
+.lvcard .btn{margin-top:auto;align-self:flex-start}
+.lvlbadge{display:inline-block;background:var(--accent);color:#fff;border-radius:99px;padding:3px 14px;font-weight:800;font-size:14px;margin-bottom:8px}
+.btn.small{padding:6px 14px;font-size:15px;box-shadow:0 3px 0 #BDB3CF}
+.chunks{line-height:1.6}
+.clicktext.long{font-size:18px;line-height:1.95}
+.clicktext.long .w{padding:0 2px;margin:0}
+.chunks .w.ch{border:2px dashed #CFC2F2;background:#fff;margin:4px 2px;text-align:left;padding:2px 8px}
+.match{display:grid;gap:10px}
+.mrow{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px;align-items:center;background:#FBF8FF;border:2px solid #E4DCF7;border-radius:14px;padding:8px 12px}
+.mitem{font-weight:700}
+.mopts{display:flex;flex-wrap:wrap;gap:6px}
+.mo{border:2px solid #D6CBF2;background:#fff;border-radius:99px;padding:4px 12px;font-weight:700;font-size:15px}
+.mo:hover{border-color:var(--accent)}
+.mo[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:#fff}
+.mlist{margin:.3em 0;padding-left:1.2em}
+@media (max-width:880px){.levels{grid-template-columns:1fr}.mrow{grid-template-columns:1fr}}
 @media (max-width:880px){
   .layout.reading{display:block}
   .passage{position:relative;top:0;max-height:none;margin-bottom:18px}
@@ -192,7 +216,7 @@ details.rev[open] summary:after{content:"▴"}
 <body>
 <header class="topbar hidden" id="topbar">
   <div class="wrap">
-    <div class="brand">Ready for <span>Year 6?</span> <em style="font-style:normal;color:var(--ink-soft);font-weight:600">Reading Check</em></div>
+    <div class="brand" id="brand"></div>
     <div class="prog"><div class="bar"><i id="barfill"></i></div><span class="pcount" id="pcount">0/0</span></div>
     <span class="timer" id="timer" title="Time spent">⏱ 0:00</span>
   </div>
@@ -266,7 +290,7 @@ worm: { name:"Wiggles the Bookworm", color:"#2FA36B", svg:`<svg viewBox="0 0 120
 /* =========================================================
    Assessment content (all original examples)
    ========================================================= */
-const SECTIONS = [
+const PRE_SECTIONS = [
 {
   id:"vocab", title:"Vocabulary", short:"Vocab", color:"#7A5CCB", guide:"owl",
   tip:"Hoo-hoo! When a question asks what a word means, try <b>swapping each choice into the sentence</b>. The one that still makes sense is usually right. Look for clue words nearby too!",
@@ -434,20 +458,259 @@ const SECTIONS = [
 }
 ];
 
-const ALLQ = SECTIONS.flatMap((s,si)=>s.questions.map(q=>Object.assign(q,{si})));
-const TOTAL = ALLQ.length;
-ALLQ.forEach((q,i)=>q.n=i+1);
-const QMAP = Object.fromEntries(ALLQ.map(q=>[q.id,q]));
+/* =========================================================
+   LEVEL 2: Checkpoint Prep (full Year 6 Checkpoint standard)
+   All passages and questions are original.
+   ========================================================= */
+const CP_AREAS = [
+  {id:"vocab", title:"Vocabulary", short:"Vocabulary", color:"#7A5CCB",
+   workOn:"Work out meanings from context: read the whole sentence, look for clue words, then swap your answer in to test it. When a question asks for ‘one word’, give exactly one word from the paragraph named. Build a bank of precise verbs and adjectives for feelings, movement and weather."},
+  {id:"grammar", title:"Grammar", short:"Grammar", color:"#F57C2B",
+   workOn:"Revise word classes <i>as they are used in a sentence</i>, relative clauses (who, which, that), verb forms including the passive (is/was/has been + past participle) and linking words that join ideas (however, although, as a result)."},
+  {id:"punct", title:"Punctuation", short:"Punctuation", color:"#E8414F",
+   workOn:"Know the job of each mark. Semi-colons join two related main clauses. Colons introduce a list or an explanation. Dashes and brackets add extra information (parenthesis). Inverted commas show speech or a special term."},
+  {id:"figs", title:"Figures of Speech", short:"Figures", color:"#2FA36B",
+   workOn:"Don’t just name the technique: explain it. Try: ‘The writer compares ___ to ___, which suggests ___.’ Look for personification hidden in verbs (<i>the storm snatched</i>) and for metaphors that describe a setting."},
+  {id:"craft", title:"Writer’s Techniques & Structure", short:"Techniques", color:"#3A7BD5",
+   workOn:"Always ask: ‘What is the effect on the reader?’ Short sentences and one-line paragraphs build tension. Repetition adds emphasis. Questions draw the reader in. Subheadings and bullet points organise information. Notice point of view and how a text’s purpose can change."},
+  {id:"comp", title:"Comprehension (retrieval & inference)", short:"Comprehension", color:"#16A3A0",
+   workOn:"Go back to the paragraph named in the question and find evidence before you answer. Use clues to infer how characters feel and why. Choose the quotation that matches your point most exactly. Separate facts, which can be proved, from opinions, which are judgements."}
+];
+
+const CP_SECTIONS = [
+{
+  id:"cpF", title:"Fiction: Storm at Gullrock", short:"Fiction", color:"#3A7BD5", guide:"fox",
+  tip:"This is a full Year 6 story extract, just like Paper 2. <b>Read the whole extract first.</b> Then go back to the <b>paragraph number</b> each question gives you. For ‘why’ questions, think about the <b>effect on the reader</b>, not just what happens.",
+  passage:{label:"Fiction extract", title:"Storm at Gullrock", html:`
+    <p><b class="pn">1</b>Nobody on Gullrock Island had ever seen the sea so furious. From her bedroom window, Isla watched the waves hurl themselves against the harbour wall, again and again, as if they were determined to tear the village from the rock. The wind howled through the chimneys; the shutters rattled like chattering teeth.</p>
+    <p><b class="pn">2</b>Grandpa Fergus, who had kept the lighthouse for forty years, was already pulling on his oilskin coat. “The lamp’s failed,” he muttered, more to himself than to her. “And the <i>Morven</i> is due back tonight.”</p>
+    <p><b class="pn">3</b>Isla’s stomach lurched. Her brother, Callum, was on the <i>Morven</i>.</p>
+    <p><b class="pn">4</b>“I’m coming with you.”</p>
+    <p><b class="pn">5</b>Grandpa opened his mouth to argue, then closed it again. Perhaps he saw something in her face – a stubbornness that reminded him of himself – because he simply handed her a torch and nodded towards the door.</p>
+    <p><b class="pn">6</b>Outside, the storm snatched the breath from Isla’s lungs. Rain stung her cheeks like a thousand tiny needles. They struggled up the cliff path, bent double against the gale, their boots slipping on the slick, black rocks. Twice Isla stumbled; twice Grandpa’s strong hand hauled her back to her feet.</p>
+    <p><b class="pn">7</b>At last, the lighthouse loomed out of the darkness: a tall, silent giant, its great eye closed. Inside, the spiral staircase seemed to go on forever. One hundred and twelve steps. Isla counted every single one.</p>
+    <p><b class="pn">8</b>At the top, Grandpa wrestled with the ancient mechanism, his fingers clumsy with cold. “It’s no use,” he groaned. “The spare bulb is cracked.”</p>
+    <p><b class="pn">9</b>Isla stared at the dead lamp. Then she remembered the emergency flares in the cupboard downstairs – the ones Grandpa had always told her never, ever to touch.</p>
+    <p><b class="pn">10</b>“Grandpa,” she whispered, “I’ve got an idea.”</p>`},
+  questions:[
+    {id:"cf1", type:"click", area:"vocab", skill:"Finding a word with a given meaning", prompt:"Look at paragraph 1. Click the word that means <b>‘extremely angry’</b>.",
+      text:"Nobody on Gullrock Island had ever seen the sea so furious. From her bedroom window, Isla watched the waves hurl themselves against the harbour wall, again and again, as if they were determined to tear the village from the rock.", answer:"furious",
+      explain:"<i>Furious</i> means extremely angry. Here the writer uses it to describe the sea, which is a form of personification."},
+    {id:"cf2", type:"mc", area:"figs", skill:"Personification", prompt:"Look at paragraph 1. Which technique is used here?", quote:"…the waves hurl themselves against the harbour wall… as if they were determined to tear the village from the rock.",
+      options:["personification","onomatopoeia","alliteration","idiom"], answer:0,
+      explain:"Waves can’t be <i>determined</i> or deliberately <i>hurl themselves</i>. Giving them human intentions is personification, and it makes the sea seem like an attacker."},
+    {id:"cf3", type:"mc", area:"figs", skill:"Explaining a simile", prompt:"<i>…the shutters rattled like chattering teeth.</i> What does this simile suggest?",
+      options:["The shutters were shaking noisily, as if the house itself were shivering with cold or fear.","The shutters were white and shiny like teeth.","Someone was knocking on the shutters to be let in.","The shutters had just been painted."], answer:0,
+      explain:"Teeth chatter when we are cold or frightened. The simile makes the whole house seem afraid of the storm."},
+    {id:"cf4", type:"mc", area:"punct", skill:"Semi-colons", prompt:"Why is a semi-colon used in the last sentence of paragraph 1?", quote:"The wind howled through the chimneys; the shutters rattled like chattering teeth.",
+      options:["to join two closely linked main clauses","to separate items in a long list","to introduce an explanation","to show a pause before speech"], answer:0,
+      explain:"Each half could stand alone as a sentence. They describe the same moment, so a semi-colon links them."},
+    {id:"cf5", type:"chunk", area:"grammar", skill:"Relative clauses", prompt:"Look at paragraph 2. Click the <b>relative clause</b>.",
+      chunks:["Grandpa Fergus,","who had kept the lighthouse for forty years,","was already pulling on","his oilskin coat."], answer:1,
+      explain:"A relative clause begins with a relative pronoun (here <i>who</i>) and gives extra information about a noun (Grandpa Fergus)."},
+    {id:"cf6", type:"mc", area:"comp", skill:"Inference: character", prompt:"<i>…he muttered, more to himself than to her.</i> (paragraph 2) What does this suggest about Grandpa?",
+      options:["He is so worried that he is thinking aloud.","He is angry with Isla.","He wants Isla to come with him.","He cannot hear very well."], answer:0,
+      explain:"Talking ‘to himself’ shows that his mind is full of the problem. He is anxious and distracted."},
+    {id:"cf7", type:"mc", area:"comp", skill:"Inference: cause and effect", prompt:"Look at paragraph 3. Why does Isla’s stomach lurch?",
+      options:["Her brother is on a boat that will arrive in a dangerous storm with no lighthouse to guide it.","She feels seasick from watching the waves.","She is afraid of climbing the lighthouse.","Grandpa has shouted at her."], answer:0,
+      explain:"Paragraph 2 says the lamp has failed and the <i>Morven</i> is due back. Paragraph 3 tells us Callum is on it. Put the clues together and you can see why she panics."},
+    {id:"cf8", type:"mc", area:"craft", skill:"One-line paragraphs", prompt:"Paragraph 4 is only one short line of speech. What is the effect of this?",
+      options:["It makes Isla’s decision stand out and shows how determined she is.","It shows Isla is too frightened to say any more.","It tells us that Grandpa is now speaking.","It slows the story down with extra description."], answer:0,
+      explain:"Setting the line on its own gives it impact. Isla’s firm decision is the turning point of the extract."},
+    {id:"cf9", type:"mc", area:"punct", skill:"Dashes for parenthesis", prompt:"Look at paragraph 5. Why are the dashes ( – ) used?", quote:"Perhaps he saw something in her face – a stubbornness that reminded him of himself – because he simply handed her a torch…",
+      options:["to add extra information in the middle of the sentence (parenthesis)","to show that someone is interrupting","to introduce a list","to replace a full stop"], answer:0,
+      explain:"A pair of dashes works like brackets. The sentence still makes sense if you remove the words between them."},
+    {id:"cf10", type:"mc", area:"comp", skill:"Choosing the best evidence", prompt:"Which quotation best shows that Grandpa decides <b>not</b> to argue with Isla?",
+      options:["opened his mouth to argue, then closed it again","was already pulling on his oilskin coat","wrestled with the ancient mechanism","his fingers clumsy with cold"], answer:0,
+      explain:"He starts to argue (‘opened his mouth’) but changes his mind (‘closed it again’)."},
+    {id:"cf11", type:"multi", area:"figs", skill:"Identifying techniques", prompt:"Look at the first two sentences of paragraph 6. Which <b>two</b> techniques does the writer use?", quote:"Outside, the storm snatched the breath from Isla’s lungs. Rain stung her cheeks like a thousand tiny needles.",
+      options:["personification","simile","onomatopoeia","rhetorical question","rhyme"], answer:[0,1],
+      explain:"‘The storm snatched’ gives the storm a human action (personification). ‘Like a thousand tiny needles’ is a simile."},
+    {id:"cf12", type:"click", area:"vocab", skill:"Finding a word with a given meaning", prompt:"Look at paragraph 6. Click the word that means <b>‘smooth, wet and slippery’</b>.",
+      text:"They struggled up the cliff path, bent double against the gale, their boots slipping on the slick, black rocks. Twice Isla stumbled; twice Grandpa’s strong hand hauled her back to her feet.", answer:"slick",
+      explain:"<i>Slick</i> describes a smooth, wet, slippery surface. Careful: <i>slipping</i> is a verb, not a description of the rocks."},
+    {id:"cf13", type:"mc", area:"craft", skill:"Repetition for effect", prompt:"<i>Twice Isla stumbled; twice Grandpa’s strong hand hauled her back to her feet.</i> Why does the writer repeat the word <b>twice</b>?",
+      options:["to emphasise how hard the climb was and how Grandpa kept protecting her","to show that Isla is careless","to tell us exactly how far they walked","to show that Grandpa is tired"], answer:0,
+      explain:"The repetition creates a balanced pattern: every fall is matched by Grandpa’s help. It stresses both the danger and how close they are."},
+    {id:"cf14", type:"mc", area:"figs", skill:"Explaining a metaphor", prompt:"Look at paragraph 7: <i>a tall, silent giant, its great eye closed</i>. What is the ‘great eye’?",
+      options:["the lighthouse lamp, which is not shining","a window at the top of the lighthouse","the moon hidden behind the clouds","Grandpa’s torch"], answer:0,
+      explain:"The lighthouse is described as a giant (metaphor). Its ‘eye’ is the lamp, and ‘closed’ tells us it isn’t working."},
+    {id:"cf15", type:"mc", area:"craft", skill:"Sentence length for effect", prompt:"<i>One hundred and twelve steps. Isla counted every single one.</i> Why does the writer use short sentences here?",
+      options:["to build tension and make us feel how long and exhausting the climb was","to give the reader a maths fact","because Isla is speaking out loud","to show that the setting has changed"], answer:0,
+      explain:"Short, blunt sentences slow us down step by step, just as Isla counts. This builds tension before the discovery at the top."},
+    {id:"cf16", type:"mc", area:"vocab", skill:"Shades of meaning", prompt:"Look at paragraph 8. Which verb best shows that Grandpa is <b>losing hope</b>?",
+      options:["wrestled","groaned","cracked","stared"], answer:1,
+      explain:"A <i>groan</i> is a low sound of despair or frustration. It fits ‘It’s no use’."},
+    {id:"cf17", type:"mc", area:"craft", skill:"Building suspense", prompt:"Look at paragraph 9. Why does the writer tell us Grandpa had told Isla <b>‘never, ever’</b> to touch the flares?",
+      options:["to hint that the flares are dangerous and create suspense about what Isla will do","to show that Grandpa is a strict, unkind man","to explain to the reader how flares work","to show that Isla always obeys her grandfather"], answer:0,
+      explain:"The warning tells us the flares are risky. Isla ‘has an idea’ straight afterwards, so we are left wondering if she will use them."},
+    {id:"cf18", type:"match", area:"grammar", skill:"Word classes in context", prompt:"Match each word to its word class <b>as it is used in the extract</b>. Choose one for each word.",
+      cats:["noun","verb","adjective","adverb"],
+      items:[{w:"howled (paragraph 1)", a:1},{w:"simply (paragraph 5)", a:3},{w:"darkness (paragraph 7)", a:0},{w:"ancient (paragraph 8)", a:2}],
+      explain:"<i>howled</i> is what the wind did (verb). <i>simply</i> describes how he handed her the torch (adverb). <i>darkness</i> is a thing (abstract noun). <i>ancient</i> describes the mechanism (adjective)."},
+    {id:"cf19", type:"mc", area:"comp", skill:"Character across the text", prompt:"Look at the whole extract. Which description of Isla is <b>best supported</b> by the text?",
+      options:["determined and brave, even though she is frightened","calm and unconcerned about the storm","shy and easily put off","reckless and unkind to Grandpa"], answer:0,
+      explain:"She insists on going (‘I’m coming with you’), she keeps climbing after stumbling, and she comes up with an idea, even though her stomach ‘lurched’ with fear."},
+    {id:"cf20", type:"mc", area:"craft", skill:"Narrative viewpoint", prompt:"Look at the whole extract. How is the story told?",
+      options:["in the first person, by Isla","in the third person, mainly following Isla’s thoughts and feelings","in the third person, mainly following Grandpa’s thoughts","in the second person, speaking to the reader"], answer:1,
+      explain:"The narrator uses ‘she’ and ‘her’ (third person), but we are told what Isla sees, feels and remembers."}
+  ]
+},
+{
+  id:"cpN", title:"Non-fiction: The Remarkable Honeybee", short:"Non-fiction", color:"#16A3A0", guide:"owl",
+  tip:"Now an information text, just like Paper 1. Notice how it is <b>organised</b>: a title, an introduction, subheadings and bullet points. Some questions ask about <b>facts</b>, some about the <b>writer’s choices</b>. Watch out: the final paragraph does more than just inform!",
+  passage:{label:"Information text", title:"The Remarkable Honeybee", html:`
+    <p><b class="pn">1</b>What would breakfast look like without bees? Without these tiny, tireless insects, many of the fruits and vegetables we enjoy every day would become scarce – and some might disappear altogether.</p>
+    <h4>Life in the Hive</h4>
+    <p><b class="pn">2</b>A single hive can be home to as many as 60,000 bees, each of which has a particular job. The queen, who is larger than the other bees, lays up to 2,000 eggs a day. Worker bees (which are all female) clean the hive, feed the young and gather food, while the male drones have just one task: to mate with a queen.</p>
+    <h4>Busy Pollinators</h4>
+    <p><b class="pn">3</b>As a bee moves from flower to flower collecting nectar, grains of pollen stick to the fine hairs on its body. Some of this pollen is brushed off onto the next flower it visits, which allows the plant to produce seeds and fruit. It has been estimated that one in every three mouthfuls of food we eat depends on pollinators such as bees.</p>
+    <h4>How Do Bees Share Information?</h4>
+    <p><b class="pn">4</b>When a worker bee discovers a rich patch of flowers, she returns to the hive and performs a ‘waggle dance’. By wiggling her body in a figure-of-eight pattern, she tells the other bees:</p>
+    <ul><li>which direction to fly in</li><li>how far away the flowers are</li><li>how good the food source is.</li></ul>
+    <h4>Bees in Danger</h4>
+    <p><b class="pn">5</b>Sadly, bee numbers have fallen dramatically in recent years. Habitats have been destroyed by new buildings and roads, and some chemicals sprayed on crops are harmful to bees. However, everybody can help. Planting wildflowers, avoiding pesticides and leaving a shallow dish of water in the garden are simple ways to support them. Surely protecting such extraordinary creatures is one of the most important things we can do.</p>`},
+  questions:[
+    {id:"cn1", type:"mc", area:"craft", skill:"Opening with a question", prompt:"Look at paragraph 1. Why does the writer open the text with a question?",
+      options:["to make the reader think about how important bees are, so they want to read on","because the writer does not know the answer","to give the reader instructions","to introduce the main character"], answer:0,
+      explain:"A question in the opening draws the reader in and gets them thinking about the topic straight away."},
+    {id:"cn2", type:"click", area:"vocab", skill:"Finding a word with a given meaning", prompt:"Look at paragraph 1. Click the word that means <b>‘in short supply; hard to find’</b>.",
+      text:"Without these tiny, tireless insects, many of the fruits and vegetables we enjoy every day would become scarce – and some might disappear altogether.", answer:"scarce",
+      explain:"<i>Scarce</i> means there is not enough of something."},
+    {id:"cn3", type:"mc", area:"vocab", skill:"Word structure (suffixes)", prompt:"The word <b>tireless</b> (paragraph 1) tells us that bees…",
+      options:["work very hard without seeming to get tired","are always sleepy","never leave the hive","are very small"], answer:0,
+      explain:"tire + <i>-less</i> (without) = without tiring. It praises how hard bees work."},
+    {id:"cn4", type:"multi", area:"grammar", skill:"Relative pronouns", prompt:"Look at paragraph 2. Which <b>two</b> words are used as <b>relative pronouns</b>?",
+      options:["which","who","while","each","just"], answer:[0,1],
+      explain:"‘each of <b>which</b> has a particular job’, ‘The queen, <b>who</b> is larger…’ and ‘(<b>which</b> are all female)’ all use relative pronouns. <i>While</i> is a conjunction."},
+    {id:"cn5", type:"mc", area:"punct", skill:"Colons", prompt:"<i>…the male drones have just one task: to mate with a queen.</i> Why is a colon used?",
+      options:["to introduce an explanation of what the task is","to separate two items in a list","to show that something belongs to someone","to introduce direct speech"], answer:0,
+      explain:"The colon points forward. The words after it explain what the ‘one task’ is."},
+    {id:"cn6", type:"mc", area:"comp", skill:"Retrieval", prompt:"According to paragraph 2, which statement is <b>true</b>?",
+      options:["All worker bees are female.","The drones lay the eggs.","The queen is smaller than the other bees.","Each hive holds exactly 2,000 bees."], answer:0,
+      explain:"The brackets tell us worker bees ‘are all female’. The other statements mix up facts from the paragraph."},
+    {id:"cn7", type:"match", area:"comp", skill:"Sequencing a process", prompt:"Look at paragraph 3. Put the stages of pollination in the correct <b>order</b>.",
+      cats:["1st","2nd","3rd","4th"],
+      items:[{w:"Pollen is brushed off onto the next flower.", a:2},{w:"The bee visits a flower to collect nectar.", a:0},{w:"The plant can produce seeds and fruit.", a:3},{w:"Pollen sticks to the fine hairs on the bee’s body.", a:1}],
+      explain:"Collect nectar → pollen sticks to the hairs → pollen is brushed onto the next flower → the plant makes seeds and fruit."},
+    {id:"cn8", type:"mc", area:"grammar", skill:"Verb forms (passive)", prompt:"<i>It has been estimated that…</i> (paragraph 3). Which verb form is <b>has been estimated</b>?",
+      options:["simple past passive","present perfect passive","past perfect active","present continuous"], answer:1,
+      explain:"<i>has been</i> + past participle (<i>estimated</i>) = present perfect passive. The writer doesn’t need to say <i>who</i> did the estimating."},
+    {id:"cn9", type:"mc", area:"comp", skill:"Choosing the best evidence", prompt:"Which quotation best shows that bees are <b>important to people</b>?",
+      options:["one in every three mouthfuls of food we eat depends on pollinators","grains of pollen stick to the fine hairs on its body","she returns to the hive and performs a ‘waggle dance’","the male drones have just one task"], answer:0,
+      explain:"Only this quotation links bees directly to the food <i>we</i> eat."},
+    {id:"cn10", type:"mc", area:"punct", skill:"Inverted commas", prompt:"Look at paragraph 4. Why is <b>waggle dance</b> written in inverted commas?",
+      options:["because it is a special name for a particular behaviour","because a bee is speaking","because it is the title of a book","to show that the writer is joking"], answer:0,
+      explain:"Inverted commas can mark a special term or name, not just speech."},
+    {id:"cn11", type:"mc", area:"craft", skill:"Text features: bullet points", prompt:"Why are bullet points used in paragraph 4?",
+      options:["to set out clearly the three separate things the dance tells other bees","to show that these are the writer’s opinions","to give the reader instructions to follow","to summarise the whole text"], answer:0,
+      explain:"Bullet points separate each piece of information so the reader can see all three at a glance."},
+    {id:"cn12", type:"click", area:"vocab", skill:"Finding a word with a given meaning", prompt:"Look at paragraph 5. Click the word that means <b>‘by a large amount, in a way that is very noticeable’</b>.",
+      text:"Sadly, bee numbers have fallen dramatically in recent years. Habitats have been destroyed by new buildings and roads, and some chemicals sprayed on crops are harmful to bees.", answer:"dramatically",
+      explain:"<i>Dramatically</i> means suddenly and by a large amount."},
+    {id:"cn13", type:"mc", area:"grammar", skill:"Connectives & cohesion", prompt:"In paragraph 5, what job does the word <b>However</b> do?",
+      options:["It signals a change from the problem to a solution.","It adds another example of the same idea.","It shows the order in which things happen.","It introduces a question."], answer:0,
+      explain:"<i>However</i> shows contrast. The paragraph turns from bad news (bees in danger) to what we can do."},
+    {id:"cn14", type:"mc", area:"comp", skill:"Fact & opinion", prompt:"Which sentence from the text is an <b>opinion</b>?",
+      options:["A single hive can be home to as many as 60,000 bees.","The queen… lays up to 2,000 eggs a day.","Surely protecting such extraordinary creatures is one of the most important things we can do.","Habitats have been destroyed by new buildings and roads."], answer:2,
+      explain:"‘Surely’ and ‘one of the most important things’ are the writer’s judgement, not facts that can be proved."},
+    {id:"cn15", type:"mc", area:"craft", skill:"Writer’s purpose", prompt:"How does the purpose of the text change in the final paragraph?",
+      options:["It moves from informing the reader to persuading them to help bees.","It moves from telling a story to giving instructions.","It moves from persuading to entertaining.","It does not change at all."], answer:0,
+      explain:"Most of the text gives facts (to inform). The last paragraph uses ‘everybody can help’ and ‘Surely…’ to persuade."},
+    {id:"cn16", type:"mc", area:"craft", skill:"Text features: subheadings", prompt:"Look at the whole text. Why has the writer written one subheading as a <b>question</b>?",
+      options:["to make the reader curious and show that the section will answer it","because the writer is unsure of the answer","to show that it is the most important section","to signal the end of the text"], answer:0,
+      explain:"A question subheading hooks the reader and tells them what that section will explain."}
+  ]
+}
+];
 
 /* =========================================================
-   State (saved in localStorage)
+   Levels
    ========================================================= */
-const STORE = "preY6ReadingCheck_v1";
+function levelForPre(p){
+  if(p>=90) return {name:"Year 6 Ready: Star Reader", badge:"Working above Year 5 level", color:"#2FA36B", guide:"worm",
+    msg:"WOW! You have a really strong toolkit of reading skills. You are ready for Year 6. Why not try the <b>Checkpoint Prep</b> level next?"};
+  if(p>=75) return {name:"Year 6 Ready", badge:"Secure at end of Year 5", color:"#3A7BD5", guide:"owl",
+    msg:"Great work! You are secure in most of the key skills. Polish the few areas below and you’ll be flying in Year 6."};
+  if(p>=55) return {name:"Almost Ready", badge:"Developing towards Year 6", color:"#E39B12", guide:"fox",
+    msg:"Good effort! You know lots already, but there are some gaps to close before Year 6. Use the tips below to practise little and often."};
+  return {name:"Building Up", badge:"Working towards Year 5 level", color:"#E8414F", guide:"ladybird",
+    msg:"Well done for finishing! Some of these skills are still new to you, and that’s OK. Practise the areas below, one at a time, with your teacher or at home."};
+}
+function levelForCp(p){
+  if(p>=85) return {name:"Checkpoint Ready: Excellent", badge:"High Year 6 Checkpoint standard", color:"#2FA36B", guide:"worm",
+    msg:"Outstanding! You handled full Year 6 texts with confidence. Keep practising explaining the <i>effect</i> of the writer’s choices in your own words, and you’ll be ready for the hardest questions."};
+  if(p>=70) return {name:"Checkpoint Ready", badge:"Working at Year 6 Checkpoint standard", color:"#3A7BD5", guide:"owl",
+    msg:"Well done! You are working at Checkpoint standard. Focus on the areas below to turn good marks into great ones."};
+  if(p>=50) return {name:"Approaching Checkpoint", badge:"Year 6 skills still developing", color:"#E39B12", guide:"fox",
+    msg:"Good effort on a tough paper! You have many of the skills, but some need more practice before the real Checkpoint. Work through the areas below."};
+  return {name:"Not Yet Checkpoint Ready", badge:"Build the foundations first", color:"#E8414F", guide:"ladybird",
+    msg:"This level is hard, and it’s great that you tried it! Have a go at the <b>Ready for Year 6?</b> level to strengthen the basics, then come back to this one."};
+}
+
+const LEVELS = {
+  pre:{ id:"pre", hash:"#year6", store:"preY6ReadingCheck_v1", accent:"#7A5CCB",
+    brand:'Ready for <span>Year 6?</span> <em>Reading Check</em>', hero:'Ready for <span>Year 6?</span>', tagline:"English Reading Skills Check",
+    badge:"Level 1 · End of Year 5", time:"10–15 minutes", sections:PRE_SECTIONS, areas:null, levelFor:levelForPre,
+    bands:"90%+ Star Reader · 75–89% Year 6 Ready · 55–74% Almost Ready · below 55% Building Up",
+    card:"Short questions on vocabulary, grammar, punctuation, figures of speech and reading, pitched just below Year 6.",
+    intro:"We’ll guide you through <b>{Q} short questions</b> in <b>{S} parts</b>:" },
+  cp:{ id:"cp", hash:"#checkpoint", store:"cpPrepReadingCheck_v1", accent:"#1F4F96",
+    brand:'Checkpoint <span>Prep</span> <em>Year 6 Reading</em>', hero:'Checkpoint <span>Prep</span>', tagline:"Full Year 6 Checkpoint-standard Reading",
+    badge:"Level 2 · Full Year 6 standard", time:"about 30 minutes", sections:CP_SECTIONS, areas:CP_AREAS, levelFor:levelForCp,
+    bands:"85%+ Excellent · 70–84% Checkpoint Ready · 50–69% Approaching · below 50% Not Yet Ready",
+    card:"Two longer texts, a story and an information text, with Checkpoint-style questions that use paragraph references, as in the real reading papers.",
+    intro:"This level is set at <b>full Year 6 Checkpoint standard</b>. Like the real reading papers, you will read <b>a story extract</b> and <b>an information text</b>, then answer <b>{Q} questions</b> on vocabulary, grammar, punctuation, figures of speech, the writer’s techniques and understanding. Questions tell you which <b>paragraph</b> to look at. Some are worth more than one mark." }
+};
+
+/* =========================================================
+   Marking helpers
+   ========================================================= */
+const tokens = t=>t.split(" ");
+const core = w=>w.replace(/[^A-Za-z’'\-]/g,"").replace(/^[’']+|[’']+$/g,"");
+function maxMarks(q){ return q.type==="multi"?q.answer.length : q.type==="match"?q.items.length : 1; }
+function marksA(q,a){
+  if(a==null) return 0;
+  switch(q.type){
+    case "mc": case "chunk": return a===q.answer?1:0;
+    case "click": return core(tokens(q.text)[a]||"").toLowerCase()===q.answer.toLowerCase()?1:0;
+    case "multi": return Array.isArray(a)?a.filter(i=>q.answer.includes(i)).length:0;
+    case "match": return Array.isArray(a)?q.items.reduce((n,it,r)=>n+(a[r]===it.a?1:0),0):0;
+  }
+  return 0;
+}
+function answeredA(q,a){
+  if(a==null) return false;
+  if(q.type==="multi") return Array.isArray(a)&&a.length===q.answer.length;
+  if(q.type==="match") return Array.isArray(a)&&q.items.every((_,r)=>a[r]!=null);
+  return true;
+}
+
+for(const k in LEVELS){
+  const Lv=LEVELS[k];
+  Lv.allq=Lv.sections.flatMap((s,si)=>s.questions.map(q=>Object.assign(q,{si, area:q.area||s.id})));
+  Lv.allq.forEach((q,i)=>q.n=i+1);
+  Lv.qmap=Object.fromEntries(Lv.allq.map(q=>[q.id,q]));
+  Lv.areaList=Lv.areas||Lv.sections.map(s=>({id:s.id,title:s.title,short:s.short,color:s.color,workOn:s.workOn}));
+  Lv.maxTotal=Lv.allq.reduce((n,q)=>n+maxMarks(q),0);
+}
+
+/* =========================================================
+   State (one saved record per level, in localStorage)
+   ========================================================= */
+const LASTKEY="readingCheck_lastLevel";
 function fresh(){ return {name:"", answers:{}, section:-1, elapsed:0, finished:false, finishedAt:null}; }
-function load(){ try{ const s=JSON.parse(localStorage.getItem(STORE)); if(s && typeof s==="object" && s.answers) return Object.assign(fresh(), s); }catch(e){} return null; }
-let state = load() || fresh();
-let storageOK = true;
-function save(){ try{ localStorage.setItem(STORE, JSON.stringify(state)); }catch(e){ storageOK=false; } }
+function loadKey(key){ try{ const s=JSON.parse(localStorage.getItem(key)); if(s && typeof s==="object" && s.answers) return Object.assign(fresh(), s); }catch(e){} return null; }
+let L=null, SECTIONS=[], ALLQ=[], QMAP={}, TOTAL=0, state=fresh(), onQuiz=false;
+function save(){ if(!L) return; try{ localStorage.setItem(L.store, JSON.stringify(state)); }catch(e){} }
+function setLevel(id){
+  L=LEVELS[id]; SECTIONS=L.sections; ALLQ=L.allq; QMAP=L.qmap; TOTAL=ALLQ.length;
+  state=loadKey(L.store)||fresh();
+  try{ localStorage.setItem(LASTKEY,id); }catch(e){}
+  history.replaceState(null,"",location.pathname+location.search+L.hash);
+  $("#brand").innerHTML=L.brand;
+  document.documentElement.style.setProperty("--accent",L.accent);
+}
 
 const $ = s=>document.querySelector(s);
 const app = $("#app");
@@ -455,17 +718,13 @@ const esc = s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt
 const strip = s=>String(s).replace(/<[^>]+>/g,"");
 const LETTERS = "ABCDE";
 
-/* Click-a-word helpers */
-const tokens = t=>t.split(" ");
-const core = w=>w.replace(/[^A-Za-z’'\-]/g,"").replace(/^[’']+|[’']+$/g,"");
-
-function isAnswered(q){ const a=state.answers[q.id]; if(a==null) return false; if(q.type==="multi") return a.length===q.answer.length; return true; }
-function partial(q){ const a=state.answers[q.id]; return q.type==="multi" && a && a.length>0 && a.length<q.answer.length; }
-function isCorrect(q){
-  const a=state.answers[q.id]; if(a==null) return false;
-  if(q.type==="mc") return a===q.answer;
-  if(q.type==="multi") return a.length===q.answer.length && [...a].sort().join()===[...q.answer].sort().join();
-  if(q.type==="click") return core(tokens(q.text)[a]||"").toLowerCase()===q.answer.toLowerCase();
+const isAnswered = q=>answeredA(q,state.answers[q.id]);
+const marks = q=>marksA(q,state.answers[q.id]);
+const isCorrect = q=>marks(q)===maxMarks(q);
+function partial(q){
+  const a=state.answers[q.id];
+  if(q.type==="multi") return Array.isArray(a)&&a.length>0&&a.length<q.answer.length;
+  if(q.type==="match") return Array.isArray(a)&&a.some(x=>x!=null)&&!isAnswered(q);
   return false;
 }
 function answerText(q, a){
@@ -473,10 +732,13 @@ function answerText(q, a){
   if(q.type==="mc") return strip(q.options[a]);
   if(q.type==="multi") return a.map(i=>strip(q.options[i])).join(" + ");
   if(q.type==="click") return core(tokens(q.text)[a]||"");
+  if(q.type==="chunk") return q.chunks[a];
+  return null;
 }
 function correctText(q){
   if(q.type==="mc") return strip(q.options[q.answer]);
   if(q.type==="multi") return q.answer.map(i=>strip(q.options[i])).join(" + ");
+  if(q.type==="chunk") return q.chunks[q.answer];
   return q.answer;
 }
 const answeredCount = ()=>ALLQ.filter(isAnswered).length;
@@ -492,13 +754,14 @@ function updateHeader(){
   $("#timer").textContent="⏱ "+fmt(state.elapsed);
 }
 setInterval(()=>{
-  if(state.section>=0 && !state.finished && !document.hidden){
+  if(onQuiz && L && !state.finished && !document.hidden){
     state.elapsed++; $("#timer").textContent="⏱ "+fmt(state.elapsed);
     if(state.elapsed%5===0) save();
   }
 },1000);
 window.addEventListener("pagehide", save);
 document.addEventListener("visibilitychange", ()=>{ if(document.hidden) save(); });
+function toTop(){ window.scrollTo({top:0,left:0,behavior:"instant"}); }
 
 /* =========================================================
    Screens
@@ -507,26 +770,57 @@ function guideHTML(key, html){
   const c=CHARS[key];
   return `<div class="guide"><div class="char">${c.svg}</div><div class="bubble"><b class="who">${c.name} says…</b><p>${html}</p></div></div>`;
 }
+const crewHTML = ()=>`<div class="crew">${["owl","fox","ladybird","worm"].map(k=>`<figure>${CHARS[k].svg}<figcaption>${CHARS[k].name.split(" ")[0]}</figcaption></figure>`).join("")}</div>`;
+
+function renderHome(){
+  onQuiz=false; L=null;
+  $("#topbar").classList.add("hidden");
+  document.documentElement.style.setProperty("--accent","#7A5CCB");
+  history.replaceState(null,"",location.pathname+location.search);
+  app.innerHTML=`
+  <section class="hero">
+    <h1>English <span>Reading</span> Check</h1>
+    <div class="sub">Choose your challenge!</div>
+    ${crewHTML()}
+  </section>
+  ${guideHTML("owl","Hoo-hoo! Not sure which to pick? Start with <b>Ready for Year 6?</b> If you score well, try <b>Checkpoint Prep</b>: it’s the same skills at full Checkpoint standard. Your answers for each level are saved separately.")}
+  <div class="levels">${Object.values(LEVELS).map(Lv=>{
+    const st=loadKey(Lv.store);
+    const n=st?Lv.allq.filter(q=>answeredA(q,st.answers[q.id])).length:0;
+    let status="Not started yet", btn="Start ▶";
+    if(st&&st.finished){ const sc=Lv.allq.reduce((t,q)=>t+marksA(q,st.answers[q.id]),0); status=`✅ Completed: ${sc}/${Lv.maxTotal} marks`; btn="See my results ▶"; }
+    else if(st&&(n>0||st.section>=0)){ status=`⏳ In progress: ${n}/${Lv.allq.length} answered`; btn="Continue ▶"; }
+    return `<div class="lvcard" style="--lc:${Lv.accent}">
+      <span class="badge" style="background:${Lv.accent}">${Lv.badge}</span>
+      <h2>${Lv.hero}</h2>
+      <p>${Lv.card}</p>
+      <p class="meta">📝 ${Lv.allq.length} questions · ${Lv.maxTotal} marks · ⏱ ${Lv.time}</p>
+      <div class="status">${status}</div>
+      <button class="btn primary" data-level="${Lv.id}" style="background:${Lv.accent}">${btn}</button>
+    </div>`; }).join("")}</div>`;
+}
 
 function renderStart(){
+  onQuiz=false;
   $("#topbar").classList.add("hidden");
+  if(!state.name){ for(const k in LEVELS){ const o=loadKey(LEVELS[k].store); if(o&&o.name){ state.name=o.name; break; } } }
   const n=answeredCount();
   const resume = n>0 || state.section>=0;
   app.innerHTML = `
+  <div class="noprint" style="margin-top:16px"><button class="btn ghost small" data-home="1">◀ Choose a level</button></div>
   <section class="hero">
-    <h1>Ready for <span>Year 6?</span></h1>
-    <div class="sub">English Reading Skills Check</div>
-    <div class="crew">
-      ${["owl","fox","ladybird","worm"].map(k=>`<figure>${CHARS[k].svg}<figcaption>${CHARS[k].name.split(" ")[0]}</figcaption></figure>`).join("")}
-    </div>
+    <span class="lvlbadge">${L.badge}</span>
+    <h1>${L.hero}</h1>
+    <div class="sub">${L.tagline}</div>
+    ${crewHTML()}
   </section>
   <div class="panel">
     ${resume?`<div class="welcome">👋 Welcome back${state.name?", "+esc(state.name):""}! You have answered <b>${n} of ${TOTAL}</b> questions. Your answers were saved.</div>`:""}
-    <p style="margin-top:0"><b>Hi there!</b> We’re your reading buddies. We’ll guide you through <b>${TOTAL} short questions</b> in <b>6 parts</b>:</p>
+    <p style="margin-top:0"><b>Hi there!</b> We’re your reading buddies. ${L.intro.replace("{Q}",TOTAL).replace("{S}",SECTIONS.length)}</p>
     <ul>
       ${SECTIONS.map(s=>`<li><b style="color:${s.color}">${s.title}</b> (${s.questions.length} questions)</li>`).join("")}
     </ul>
-    <p>⏱ It takes about <b>10–15 minutes</b>. Just click your answers. There is no rush! 💾 Your answers <b>save automatically</b>, so if the page closes, just open it again and carry on. ✅ You’ll see your answers, your level and the skills to practise at the end.</p>
+    <p>⏱ It takes <b>${L.time}</b>. Just click your answers. There is no rush! 💾 Your answers <b>save automatically</b>, so if the page closes, just open it again and carry on. ✅ You’ll see your answers, your level and the skills to practise at the end.</p>
     <div class="field"><label for="nm">What’s your name?</label><input id="nm" maxlength="40" autocomplete="off" placeholder="Type your first name" value="${esc(state.name)}"></div>
     <div class="row">
       <button class="btn primary" id="go">${resume?"Continue ▶":"Let’s start! ▶"}</button>
@@ -553,6 +847,7 @@ function stepsHTML(cur){
 
 function qHTML(q){
   const a=state.answers[q.id];
+  const mm=maxMarks(q);
   let body="";
   if(q.quote) body+=`<blockquote class="quote">${q.quote}</blockquote>`;
   if(q.type==="mc"||q.type==="multi"){
@@ -562,21 +857,28 @@ function qHTML(q){
       return `<button class="opt" data-q="${q.id}" data-i="${i}" aria-pressed="${on}"><span class="let">${LETTERS[i]}</span><span>${o}</span></button>`;
     }).join("")}</div>`;
   } else if(q.type==="click"){
-    body+=`<div class="clicktext">${tokens(q.text).map((t,i)=> core(t)
+    body+=`<div class="clicktext${tokens(q.text).length>18?" long":""}">${tokens(q.text).map((t,i)=> core(t)
       ? `<button class="w" data-q="${q.id}" data-i="${i}" aria-pressed="${a===i}">${t}</button>`
       : `<span>${t}</span>`).join(" ")}</div>`;
+  } else if(q.type==="chunk"){
+    body+=`<div class="note">👆 Click a highlighted part of the sentence.</div><div class="clicktext chunks">${q.chunks.map((c,i)=>
+      `<button class="w ch" data-q="${q.id}" data-i="${i}" aria-pressed="${a===i}">${c}</button>`).join(" ")}</div>`;
+  } else if(q.type==="match"){
+    body+=`<div class="match">${q.items.map((it,r)=>`<div class="mrow"><span class="mitem">${it.w}</span><div class="mopts">${q.cats.map((c,i)=>
+      `<button class="mo" data-q="${q.id}" data-row="${r}" data-i="${i}" aria-pressed="${Array.isArray(a)&&a[r]===i}">${c}</button>`).join("")}</div></div>`).join("")}</div>`;
   }
-  const status = isAnswered(q) ? `<span class="ok">✓ saved</span>` : partial(q) ? `<span class="ok" style="color:var(--orange)">pick one more</span>` : "";
-  return `<div class="q ${isAnswered(q)?"answered":""}" id="q-${q.id}"><div class="qnum"><span>Question ${q.n}</span>${status}</div><p class="prompt">${q.prompt}</p>${body}</div>`;
+  const status = isAnswered(q) ? `<span class="ok">✓ saved</span>` : partial(q) ? `<span class="ok" style="color:var(--orange)">${q.type==="multi"?"pick one more":"finish matching"}</span>` : "";
+  return `<div class="q ${isAnswered(q)?"answered":""}" id="q-${q.id}"><div class="qnum"><span>Question ${q.n}${mm>1?` · ${mm} marks`:""}</span>${status}</div><p class="prompt">${q.prompt}</p>${body}</div>`;
 }
 
 function goSection(i){
   state.section=i; save();
   renderSection(i);
-  window.scrollTo({top:0,left:0,behavior:"instant"});
+  toTop();
 }
 
 function renderSection(i){
+  onQuiz=true;
   const s=SECTIONS[i];
   document.documentElement.style.setProperty("--accent", s.color);
   $("#topbar").classList.remove("hidden");
@@ -595,26 +897,32 @@ function renderSection(i){
       <button class="btn ghost" id="back">◀ ${i===0?"Home":"Back"}</button>
       <button class="btn ${last?"go":"primary"}" id="next">${last?"Finish & see my results 🎉":"Next part ▶"}</button>
     </div>`;
-  $("#back").onclick=()=>{ if(i===0){ state.section=-1; save(); renderStart(); } else goSection(i-1); };
+  $("#back").onclick=()=>{ if(i===0){ save(); renderStart(); toTop(); } else goSection(i-1); };
   $("#next").onclick=()=>{ last ? tryFinish() : goSection(i+1); };
 }
 
-/* Answer clicks (event delegation) */
+/* Clicks (event delegation) */
 app.addEventListener("click", e=>{
+  const lv=e.target.closest("[data-level]");
+  if(lv){ openLevel(lv.dataset.level); return; }
+  if(e.target.closest("[data-home]")){ save(); renderHome(); toTop(); return; }
   const st=e.target.closest("[data-step]");
   if(st){ goSection(+st.dataset.step); return; }
   const b=e.target.closest("[data-q]");
-  if(!b) return;
+  if(!b || !L) return;
   const q=QMAP[b.dataset.q], i=+b.dataset.i;
-  if(q.type==="mc"||q.type==="click") state.answers[q.id]=i;
+  if(q.type==="mc"||q.type==="click"||q.type==="chunk") state.answers[q.id]=i;
   else if(q.type==="multi"){
     let a=Array.isArray(state.answers[q.id])?[...state.answers[q.id]]:[];
     if(a.includes(i)) a=a.filter(x=>x!==i); else { a.push(i); if(a.length>q.answer.length) a.shift(); }
     state.answers[q.id]=a;
+  } else if(q.type==="match"){
+    const a=Array.isArray(state.answers[q.id])?[...state.answers[q.id]]:q.items.map(()=>null);
+    a[+b.dataset.row]=i;
+    state.answers[q.id]=a;
   }
   save();
-  const card=$("#q-"+q.id);
-  card.outerHTML=qHTML(q);
+  $("#q-"+q.id).outerHTML=qHTML(q);
   const nav=app.querySelector(".steps"); if(nav) nav.outerHTML=stepsHTML(state.section);
   updateHeader();
   if(isAnswered(q)) cheer();
@@ -638,96 +946,116 @@ function modal(html, buttons){
   $("#modalBox").querySelectorAll("[data-m]").forEach(el=>el.onclick=()=>{ $("#modal").classList.add("hidden"); const f=buttons[+el.dataset.m].action; f&&f(); });
 }
 function confirmRestart(){
-  modal(`<h3>Start again?</h3><p>This will clear all ${answeredCount()} saved answers. Are you sure?</p>`,
-    [{label:"Keep my answers",cls:"primary"},{label:"Yes, start again",cls:"ghost",action:()=>{ state=fresh(); save(); document.documentElement.style.setProperty("--accent","#7A5CCB"); renderStart(); window.scrollTo({top:0,left:0,behavior:"instant"});} }]);
+  modal(`<h3>Start again?</h3><p>This will clear all ${answeredCount()} saved answers for <b>${strip(L.hero)}</b>. Are you sure?</p>`,
+    [{label:"Keep my answers",cls:"primary"},{label:"Yes, start again",cls:"ghost",action:()=>{ const nm=state.name; state=fresh(); state.name=nm; save(); document.documentElement.style.setProperty("--accent",L.accent); renderStart(); toTop(); } }]);
 }
 function tryFinish(){
   const missing=ALLQ.filter(q=>!isAnswered(q));
   if(missing.length){
     const first=missing[0];
-    modal(`<h3>Wait a moment! ✋</h3><p>You still have <b>${missing.length}</b> question${missing.length>1?"s":""} without an answer (${missing.slice(0,8).map(q=>"Q"+q.n).join(", ")}${missing.length>8?"…":""}). Unanswered questions will be marked wrong.</p>`,
+    modal(`<h3>Wait a moment! ✋</h3><p>You still have <b>${missing.length}</b> question${missing.length>1?"s":""} not fully answered (${missing.slice(0,8).map(q=>"Q"+q.n).join(", ")}${missing.length>8?"…":""}). Unanswered parts will get no marks.</p>`,
       [{label:"Go back and answer",cls:"primary",action:()=>{ goSection(first.si); setTimeout(()=>{ const el=$("#q-"+first.id); if(el) el.scrollIntoView({behavior:"smooth",block:"center"}); },60);} },
        {label:"Finish anyway",cls:"ghost",action:finish}]);
   } else finish();
 }
-function finish(){ state.finished=true; state.finishedAt=new Date().toISOString(); save(); renderResults(); window.scrollTo({top:0,left:0,behavior:"instant"}); }
+function finish(){ state.finished=true; state.finishedAt=new Date().toISOString(); save(); renderResults(); toTop(); }
 
 /* =========================================================
    Results
    ========================================================= */
-function levelFor(p){
-  if(p>=90) return {name:"Year 6 Ready: Star Reader", badge:"Working above Year 5 level", color:"#2FA36B", guide:"worm",
-    msg:"WOW! You have a really strong toolkit of reading skills. You are ready for Year 6 and can take on extra challenge, like longer books and harder vocabulary."};
-  if(p>=75) return {name:"Year 6 Ready", badge:"Secure at end of Year 5", color:"#3A7BD5", guide:"owl",
-    msg:"Great work! You are secure in most of the key skills. Polish the few areas below and you’ll be flying in Year 6."};
-  if(p>=55) return {name:"Almost Ready", badge:"Developing towards Year 6", color:"#E39B12", guide:"fox",
-    msg:"Good effort! You know lots already, but there are some gaps to close before Year 6. Use the tips below to practise little and often."};
-  return {name:"Building Up", badge:"Working towards Year 5 level", color:"#E8414F", guide:"ladybird",
-    msg:"Well done for finishing! Some of these skills are still new to you, and that’s OK. Practise the areas below, one at a time, with your teacher or at home."};
-}
 function rating(p){ return p>=80?{t:"Strong",c:"#2FA36B"}:p>=50?{t:"Getting there",c:"#E39B12"}:{t:"Needs work",c:"#E8414F"}; }
 
+function reviewAnswer(q){
+  const a=state.answers[q.id];
+  if(q.type==="match"){
+    return `<ul class="mlist">${q.items.map((it,r)=>{ const got=Array.isArray(a)?a[r]:null, ok=got===it.a;
+      return `<li>${it.w}: <span class="ans ${ok?"y":"n"}">${got!=null?esc(q.cats[got]):"(no answer)"}</span>${ok?"":` → <span class="ans c">${esc(q.cats[it.a])}</span>`}</li>`; }).join("")}</ul>`;
+  }
+  const ok=isCorrect(q), at=answerText(q,a);
+  return `<div>Your answer: <span class="ans ${ok?"y":"n"}">${at?esc(at):"(no answer)"}</span>${ok?"":` &nbsp;Correct answer: <span class="ans c">${esc(correctText(q))}</span>`}</div>`;
+}
+
 function renderResults(){
+  onQuiz=false;
   $("#topbar").classList.add("hidden");
-  document.documentElement.style.setProperty("--accent","#7A5CCB");
-  const score=ALLQ.filter(isCorrect).length, pct=Math.round(score/TOTAL*100), L=levelFor(pct);
-  const secStats=SECTIONS.map(s=>{ const c=s.questions.filter(isCorrect).length; return {s, c, t:s.questions.length, p:Math.round(c/s.questions.length*100), missed:s.questions.filter(q=>!isCorrect(q))}; });
-  const weak=secStats.filter(x=>x.p<80).sort((a,b)=>a.p-b.p);
-  const strong=secStats.filter(x=>x.p>=80);
+  document.documentElement.style.setProperty("--accent",L.accent);
+  const max=L.maxTotal, score=ALLQ.reduce((n,q)=>n+marks(q),0), pct=Math.round(score/max*100), LV=L.levelFor(pct);
+  const areaStats=L.areaList.map(ar=>{ const qs=ALLQ.filter(q=>q.area===ar.id); const c=qs.reduce((n,q)=>n+marks(q),0), t=qs.reduce((n,q)=>n+maxMarks(q),0);
+    return {ar, c, t, p:t?Math.round(c/t*100):100, missed:qs.filter(q=>!isCorrect(q))}; }).filter(x=>x.t>0);
+  const weak=areaStats.filter(x=>x.p<80).sort((a,b)=>a.p-b.p);
+  const strong=areaStats.filter(x=>x.p>=80);
   const date=state.finishedAt?new Date(state.finishedAt).toLocaleDateString("en-GB",{day:"numeric",month:"long",year:"numeric"}):"";
+  const otherId = L.id==="pre"?"cp":"pre";
 
   app.innerHTML=`
   <div class="results">
     <div style="height:22px"></div>
-    <h1>${state.name?esc(state.name)+"’s":"Your"} Results 🎉</h1>
-    <p class="meta" style="text-align:center">${date} · Time taken: ${fmt(state.elapsed)} · ${TOTAL} questions</p>
-    ${guideHTML(L.guide, L.msg)}
+    <div style="text-align:center"><span class="lvlbadge">${L.badge}</span></div>
+    <h1>${state.name?esc(state.name)+"’s":"Your"} ${strip(L.hero)} Results 🎉</h1>
+    <p class="meta" style="text-align:center">${date} · Time taken: ${fmt(state.elapsed)} · ${TOTAL} questions · ${max} marks</p>
+    ${guideHTML(LV.guide, LV.msg)}
     <div class="level">
-      <div class="ring" style="--p:${pct};--c:${L.color}"><div><span><b>${score}/${TOTAL}</b><br><small>${pct}%</small></span></div></div>
-      <div class="lvltext"><span class="badge" style="background:${L.color}">${L.badge}</span><h2>${L.name}</h2>
-        <p class="meta">Levels: 90%+ Star Reader · 75–89% Year 6 Ready · 55–74% Almost Ready · below 55% Building Up</p></div>
+      <div class="ring" style="--p:${pct};--c:${LV.color}"><div><span><b>${score}/${max}</b><br><small>${pct}%</small></span></div></div>
+      <div class="lvltext"><span class="badge" style="background:${LV.color}">${LV.badge}</span><h2>${LV.name}</h2>
+        <p class="meta">Levels: ${L.bands}</p>
+        ${L.id==="cp"?`<p class="meta">This is a practice check modelled on Checkpoint-style reading questions. It is not an official Cambridge score.</p>`:""}</div>
     </div>
 
     <div class="grid2">
       <div class="card"><h3>📊 Score by skill area</h3>
-        ${secStats.map(x=>{const r=rating(x.p); return `<div class="srow"><span>${x.s.short}</span><div class="sb"><i style="width:${x.p}%;background:${x.s.color}"></i></div><span class="pill" style="background:${r.c}">${x.c}/${x.t} ${r.t}</span></div>`;}).join("")}
+        ${areaStats.map(x=>{const r=rating(x.p); return `<div class="srow"><span>${x.ar.short}</span><div class="sb"><i style="width:${x.p}%;background:${x.ar.color}"></i></div><span class="pill" style="background:${r.c}">${x.c}/${x.t} ${r.t}</span></div>`;}).join("")}
       </div>
       <div class="card"><h3>⭐ What you did well</h3>
-        ${strong.length?`<p>You were strong in: <b>${strong.map(x=>x.s.title).join(", ")}</b>.</p>`:`<p>You had a go at every part. That’s the first step!</p>`}
+        ${strong.length?`<p>You were strong in: <b>${strong.map(x=>x.ar.title).join(", ")}</b>.</p>`:`<p>You had a go at every part. That’s the first step!</p>`}
         ${(()=>{ const got=[...new Set(ALLQ.filter(isCorrect).map(q=>q.skill))].slice(0,8); return got.length?`<p class="meta">Skills you got right include: ${got.join(" · ")}</p>`:""; })()}
       </div>
     </div>
 
     <div class="card"><h3>🎯 Areas to work on</h3>
-      ${weak.length?weak.map(x=>`<div class="work" style="border-color:${x.s.color}">
-          <h4>${x.s.title} <span class="meta">(${x.c}/${x.t})</span></h4>
+      ${weak.length?weak.map(x=>`<div class="work" style="border-color:${x.ar.color}">
+          <h4>${x.ar.title} <span class="meta">(${x.c}/${x.t})</span></h4>
           <p><b>Skills to practise:</b></p><ul>${[...new Set(x.missed.map(q=>q.skill))].map(k=>`<li>${k}</li>`).join("")}</ul>
-          <p>💡 <b>Tip:</b> ${x.s.workOn}</p></div>`).join("")
+          <p>💡 <b>Tip:</b> ${x.ar.workOn}</p></div>`).join("")
         : `<p>No big gaps! 🎉 ${ALLQ.some(q=>!isCorrect(q))?"Check the few questions you missed below, then keep challenging yourself with harder books.":"A perfect score! Try reading more challenging books and explaining <i>why</i> writers make their choices."}</p>`}
       ${weak.length?"":(()=>{ const m=ALLQ.filter(q=>!isCorrect(q)); return m.length?`<p class="meta">Quick fixes: ${[...new Set(m.map(q=>q.skill))].join(" · ")}</p>`:""; })()}
     </div>
 
     <h3 style="font-size:26px;margin:26px 0 10px">✅ Check your answers</h3>
-    ${secStats.map(x=>`<details class="rev" ${x.p<100?"open":""}><summary><span style="color:${x.s.color}">${x.s.title} – ${x.c}/${x.t}</span></summary>
-      ${x.s.questions.map(q=>{ const a=state.answers[q.id], ok=isCorrect(q), at=answerText(q,a);
-        return `<div class="ritem"><div class="rp">${ok?"✅":"❌"} Q${QMAP[q.id].n}. ${strip(q.prompt)} <span class="skilltag">${q.skill}</span></div>
-          ${q.quote?`<div class="rq">“${strip(q.quote)}”</div>`:q.text?`<div class="rq">“${q.text}”</div>`:""}
-          <div>Your answer: <span class="ans ${ok?"y":"n"}">${at?esc(at):"(no answer)"}</span>${ok?"":` &nbsp;Correct answer: <span class="ans c">${esc(correctText(q))}</span>`}</div>
+    ${SECTIONS.map(s=>{ const c=s.questions.reduce((n,q)=>n+marks(q),0), t=s.questions.reduce((n,q)=>n+maxMarks(q),0);
+      return `<details class="rev" ${c<t?"open":""}><summary><span style="color:${s.color}">${s.title}: ${c}/${t}</span></summary>
+      ${s.questions.map(q=>{ const m=marks(q), mm=maxMarks(q), ok=m===mm;
+        return `<div class="ritem"><div class="rp">${ok?"✅":m>0?"🟡":"❌"} Q${q.n}. ${strip(q.prompt)} <span class="skilltag">${q.skill}</span>${mm>1?` <span class="skilltag">${m}/${mm} marks</span>`:""}</div>
+          ${q.quote?`<div class="rq">“${strip(q.quote)}”</div>`:q.text?`<div class="rq">“${q.text}”</div>`:q.chunks?`<div class="rq">“${q.chunks.join(" ")}”</div>`:""}
+          ${reviewAnswer(q)}
           <div class="why">💡 ${q.explain}</div></div>`; }).join("")}
-    </details>`).join("")}
+    </details>`; }).join("")}
 
     <div class="row noprint" style="justify-content:center;margin:26px 0 60px">
       <button class="btn primary" onclick="window.print()">🖨️ Print / save as PDF</button>
-      <button class="btn ghost" id="again">Start again</button>
+      <button class="btn" data-level="${otherId}">Try ${strip(LEVELS[otherId].hero)} ▶</button>
+      <button class="btn ghost" data-home="1">Home</button>
+      <button class="btn ghost" id="again">Start this level again</button>
     </div>
   </div>`;
   $("#again").onclick=confirmRestart;
 }
 
+/* Routing */
+function route(){
+  if(state.finished) renderResults();
+  else if(state.section>=0 && state.name) renderSection(state.section);
+  else renderStart();
+}
+function openLevel(id){ save(); setLevel(id); route(); toTop(); }
+
 /* Boot */
-if(state.finished) renderResults();
-else if(state.section>=0 && state.name) renderSection(state.section);
-else renderStart();
+(function(){
+  const h=location.hash.toLowerCase();
+  if(h==="#checkpoint"||h==="#cp") openLevel("cp");
+  else if(h==="#year6"||h==="#pre") openLevel("pre");
+  else renderHome();
+})();
+
 </script>
 </body>
 </html>

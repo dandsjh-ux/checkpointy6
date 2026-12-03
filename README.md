@@ -1,10 +1,16 @@
-# Ready for Year 6? English Reading Skills Check
+# English Reading Check: Ready for Year 6? and Checkpoint Prep
 
-A friendly 10–15 minute self-marking check for students moving from Year 5 into Year 6. It covers the reading skills assessed in Primary Checkpoint English (fiction and non-fiction), using short, original examples pitched just below Year 6 level.
+Self-marking English reading checks built around the skills assessed in Primary Checkpoint English (fiction and non-fiction papers). Every passage and question is original.
 
 **Play it:** https://dandsjh-ux.github.io/checkpointy6/
 
-## What it checks (36 questions, 6 parts)
+Direct links to each level:
+- Level 1: https://dandsjh-ux.github.io/checkpointy6/#year6
+- Level 2: https://dandsjh-ux.github.io/checkpointy6/#checkpoint
+
+## Level 1: Ready for Year 6? (end of Year 5, 10–15 minutes)
+
+36 short questions in 6 parts, pitched just below Year 6.
 
 | Part | Skills |
 |---|---|
@@ -15,10 +21,24 @@ A friendly 10–15 minute self-marking check for students moving from Year 5 int
 | Fiction: writer's techniques | repetition, short sentences and one-line paragraphs, inferring feelings, addressing the reader, explaining imagery, time adverbials |
 | Non-fiction | subheadings, bullet points, fact and opinion, word meaning, inference, writer's purpose |
 
+## Level 2: Checkpoint Prep (full Year 6 standard, about 30 minutes)
+
+Two longer Checkpoint-style texts with numbered paragraphs: a story extract (*Storm at Gullrock*, 20 questions) and an information text (*The Remarkable Honeybee*, 16 questions). There are 44 marks in total, and some questions are worth more than one mark (choose two, matching and ordering). Results are broken down by skill area:
+
+| Skill area | Examples |
+|---|---|
+| Vocabulary | word meaning in context, shades of meaning, word structure |
+| Grammar | relative clauses, word classes in context, present perfect passive, connectives and cohesion |
+| Punctuation | semi-colons, colons, dashes for parenthesis, inverted commas for special terms |
+| Figures of speech | personification, explaining similes and metaphors |
+| Writer's techniques & structure | one-line paragraphs, repetition, sentence length, suspense, viewpoint, subheadings, bullet points, change of purpose |
+| Comprehension | inference, retrieval, choosing the best evidence, sequencing, fact and opinion |
+
 ## Features
-- Four SVG guide characters (Ollie the Owl, Fizz the Fox, Dot the Ladybird and Wiggles the Bookworm) give a tip at the start of each part.
-- Answers save automatically in the browser (localStorage), so a student who closes the tab can carry on where they left off.
-- At the end it shows the score, a level (Star Reader / Year 6 Ready / Almost Ready / Building Up), a score for each skill area, areas to work on with tips, and every answer with an explanation.
-- Printable results page (Print / save as PDF).
+- Four SVG guide characters (Ollie the Owl, Fizz the Fox, Dot the Ladybird and Wiggles the Bookworm) give tips in speech bubbles.
+- Question types: multiple choice, choose two, click a word, click a phrase, and matching/ordering.
+- Answers save automatically in the browser (localStorage), with a separate record for each level, so a student who closes the tab can carry on where they left off.
+- At the end it shows the marks, a level, a score for each skill area, areas to work on with tips, and every answer with an explanation. The results page is printable.
+- Checkpoint Prep levels are practice bands, not official Cambridge scores.
 
 It is a single self-contained `index.html` with no build step.

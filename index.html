@@ -1,0 +1,733 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ready for Year 6? English Reading Skills Check</title>
+<meta name="description" content="A friendly 10–15 minute English reading skills check for students moving from Year 5 into Year 6: vocabulary, grammar, punctuation, figures of speech and writer's techniques.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;700;800&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --ink:#2B2140; --ink-soft:#5B5270; --bg:#FFF8EE; --card:#FFFFFF; --line:#EDE4D6;
+  --purple:#7A5CCB; --orange:#F57C2B; --red:#E8414F; --green:#2FA36B; --blue:#3A7BD5; --teal:#16A3A0;
+  --good:#2FA36B; --good-bg:#E5F7EE; --bad:#D8434F; --bad-bg:#FDECEE; --warn:#E39B12;
+  --radius:18px; --shadow:0 6px 0 rgba(43,33,64,.08), 0 10px 30px rgba(43,33,64,.06);
+  --accent:var(--purple);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:"Nunito",system-ui,-apple-system,"Segoe UI",sans-serif;color:var(--ink);font-size:17px;line-height:1.5;
+  background:var(--bg) radial-gradient(circle at 1px 1px, #F1E6D3 1.5px, transparent 0) 0 0/26px 26px;min-height:100vh}
+h1,h2,h3,h4{font-family:"Baloo 2","Nunito",sans-serif;line-height:1.15;margin:0}
+button{font:inherit;color:inherit;cursor:pointer}
+.wrap{max-width:1080px;margin:0 auto;padding:0 18px}
+
+/* Top bar */
+.topbar{position:sticky;top:0;z-index:20;background:rgba(255,248,238,.92);backdrop-filter:blur(6px);border-bottom:2px solid var(--line)}
+.topbar .wrap{display:flex;align-items:center;gap:14px;padding-top:10px;padding-bottom:10px}
+.brand{font-family:"Baloo 2";font-weight:800;font-size:20px;white-space:nowrap}
+.brand span{color:var(--purple)}
+.prog{flex:1;display:flex;align-items:center;gap:10px;min-width:0}
+.bar{flex:1;min-width:50px;height:12px;border-radius:99px;background:#EFE6D8;overflow:hidden}
+.bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,#9C84F0,#7A5CCB);border-radius:99px;transition:width .4s}
+.pcount,.timer{font-weight:800;font-size:14px;color:var(--ink-soft);white-space:nowrap}
+.timer{background:#fff;border:2px solid var(--line);border-radius:99px;padding:2px 10px}
+.hidden{display:none!important}
+
+/* Stepper */
+.steps{display:flex;gap:8px;flex-wrap:wrap;margin:18px 0 6px}
+.step{display:flex;align-items:center;gap:6px;border:2px solid var(--line);background:#fff;border-radius:99px;padding:5px 12px 5px 6px;font-weight:700;font-size:14px}
+.step .dot{width:22px;height:22px;border-radius:50%;display:grid;place-items:center;color:#fff;font-size:12px;font-weight:800}
+.step.on{border-color:var(--ink);box-shadow:0 3px 0 var(--ink)}
+.step small{color:var(--ink-soft);font-weight:700}
+.step.done small{color:var(--good)}
+
+/* Character + bubble */
+.guide{display:flex;align-items:flex-end;gap:14px;margin:16px 0 20px}
+.char{width:110px;flex:0 0 110px}
+.char svg{width:100%;height:auto;display:block;animation:bob 3s ease-in-out infinite;transform-origin:50% 100%}
+@keyframes bob{0%,100%{transform:translateY(0) rotate(0)}50%{transform:translateY(-5px) rotate(-1.5deg)}}
+.bubble{position:relative;background:#fff;border:3px solid var(--ink);border-radius:22px;padding:14px 18px;box-shadow:var(--shadow);flex:1;margin-bottom:24px}
+.bubble:before{content:"";position:absolute;left:-17px;bottom:18px;border:14px solid transparent;border-right-color:var(--ink);border-left:0}
+.bubble:after{content:"";position:absolute;left:-11px;bottom:20px;border:12px solid transparent;border-right-color:#fff;border-left:0}
+.bubble b.who{display:block;font-family:"Baloo 2";font-size:18px;color:var(--accent)}
+.bubble p{margin:.2em 0 0}
+
+/* Section head */
+.sechead{display:flex;align-items:center;gap:12px;margin-top:10px}
+.sechead .tag{white-space:nowrap;background:var(--accent);color:#fff;font-weight:800;border-radius:12px;padding:3px 12px;font-size:14px}
+.sechead h2{font-size:34px}
+
+/* Layout for reading sections */
+.layout{display:block}
+.layout.reading{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:22px;align-items:start}
+.passage{position:sticky;top:76px;background:#FFFDF7;border:3px solid var(--ink);border-radius:var(--radius);padding:20px 24px;box-shadow:var(--shadow);max-height:calc(100vh - 96px);overflow:auto}
+.passage .label{font-weight:800;font-size:13px;letter-spacing:.06em;text-transform:uppercase;color:var(--accent)}
+.passage h3{font-size:26px;margin:4px 0 10px}
+.passage h4{font-size:19px;margin:14px 0 2px;color:var(--accent)}
+.passage p{margin:.55em 0;font-size:17.5px;line-height:1.65}
+.passage ul{margin:.3em 0 .5em 1.2em;padding:0}
+
+/* Question cards */
+.q{background:var(--card);border:2px solid var(--line);border-radius:var(--radius);padding:18px 20px;margin:0 0 16px;box-shadow:var(--shadow);transition:border-color .2s}
+.q.answered{border-color:#CFC2F2}
+.qnum{display:flex;align-items:center;justify-content:space-between;font-weight:800;font-size:13px;color:var(--accent);text-transform:uppercase;letter-spacing:.05em}
+.qnum .ok{color:var(--good);font-size:13px}
+.prompt{font-size:18px;font-weight:700;margin:6px 0 10px}
+.quote{margin:0 0 12px;background:#FFF6E0;border-left:6px solid #FFD166;border-radius:10px;padding:10px 14px;font-size:17.5px}
+.opts{display:grid;gap:9px}
+.opt{display:flex;align-items:center;gap:12px;text-align:left;background:#FBF8FF;border:2px solid #E4DCF7;border-radius:14px;padding:10px 14px;font-weight:600;transition:transform .08s, background .15s, border-color .15s}
+.opt:hover{border-color:var(--accent);transform:translateY(-1px)}
+.opt .let{flex:0 0 30px;height:30px;border-radius:50%;display:grid;place-items:center;background:#fff;border:2px solid #D6CBF2;font-weight:800;font-size:14px}
+.opt[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:#fff}
+.opt[aria-pressed="true"] .let{background:#fff;color:var(--accent);border-color:#fff}
+.note{font-size:14px;font-weight:800;color:var(--orange);margin:-4px 0 8px}
+.clicktext{font-size:20px;line-height:2.1;background:#FFF6E0;border-radius:12px;padding:8px 12px}
+.w{border:2px dashed transparent;background:transparent;border-radius:9px;padding:0 4px;margin:0 1px;font-size:inherit;line-height:1.5}
+.w:hover{border-color:var(--accent);background:#F1ECFF}
+.w[aria-pressed="true"]{background:var(--accent);color:#fff;border-style:solid;border-color:var(--accent)}
+
+/* Nav */
+.nav{display:flex;justify-content:space-between;gap:12px;margin:22px 0 60px}
+.btn{border:3px solid var(--ink);background:#fff;border-radius:16px;padding:11px 22px;font-weight:800;font-size:17px;box-shadow:0 4px 0 var(--ink);transition:transform .08s, box-shadow .08s}
+.btn:active{transform:translateY(3px);box-shadow:0 1px 0 var(--ink)}
+.btn.primary{background:var(--accent);color:#fff}
+.btn.go{background:#FFD166}
+.btn.ghost{border-color:#BDB3CF;box-shadow:0 4px 0 #BDB3CF;color:var(--ink-soft)}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+
+/* Start screen */
+.hero{text-align:center;padding:30px 0 10px}
+.hero h1{font-size:clamp(38px,6vw,60px);font-weight:800}
+.hero h1 span{color:var(--purple)}
+.hero .sub{font-size:20px;color:var(--ink-soft);font-weight:700;margin-top:4px}
+.crew{display:flex;justify-content:center;align-items:flex-end;gap:6px;margin:22px 0 4px;flex-wrap:wrap}
+.crew figure{margin:0;width:118px;text-align:center}
+.crew figure svg{width:100%;height:auto;animation:bob 3s ease-in-out infinite}
+.crew figure:nth-child(2) svg{animation-delay:.4s}.crew figure:nth-child(3) svg{animation-delay:.8s}.crew figure:nth-child(4) svg{animation-delay:1.2s}
+.crew figcaption{font-family:"Baloo 2";font-weight:700;font-size:15px}
+.panel{max-width:640px;margin:16px auto 60px;background:#fff;border:3px solid var(--ink);border-radius:24px;padding:24px 26px;box-shadow:var(--shadow)}
+.panel ul{padding-left:1.2em;margin:.4em 0 1em}
+.panel li{margin:.25em 0}
+.field label{font-weight:800;display:block;margin-bottom:6px}
+.field input{width:100%;font:inherit;font-size:19px;padding:11px 14px;border:3px solid var(--line);border-radius:14px;outline:none}
+.field input:focus{border-color:var(--purple)}
+.row{display:flex;gap:12px;flex-wrap:wrap;margin-top:16px}
+.welcome{background:#F1ECFF;border-radius:14px;padding:12px 14px;margin-bottom:14px;font-weight:700}
+
+/* Buddy toast */
+#buddy{position:fixed;right:16px;bottom:16px;display:flex;align-items:flex-end;gap:6px;z-index:30;pointer-events:none;opacity:0;transform:translateY(20px);transition:opacity .25s, transform .25s}
+#buddy.show{opacity:1;transform:none}
+#buddy .mini{width:70px}
+#buddy .mini svg{width:100%;height:auto}
+#buddy .say{background:#fff;border:3px solid var(--ink);border-radius:16px;padding:8px 12px;font-weight:800;margin-bottom:36px;box-shadow:var(--shadow)}
+
+/* Modal */
+#modal{position:fixed;inset:0;background:rgba(43,33,64,.45);display:grid;place-items:center;z-index:50;padding:16px}
+#modal .box{background:#fff;border:3px solid var(--ink);border-radius:22px;max-width:460px;width:100%;padding:22px;box-shadow:var(--shadow)}
+#modal h3{font-size:24px;margin-bottom:6px}
+
+/* Results */
+.results h1{font-size:clamp(32px,5vw,46px);text-align:center}
+.level{display:flex;gap:22px;align-items:center;justify-content:center;flex-wrap:wrap;background:#fff;border:3px solid var(--ink);border-radius:26px;padding:22px;margin:18px 0;box-shadow:var(--shadow)}
+.ring{--p:0;--c:var(--green);width:150px;height:150px;border-radius:50%;display:grid;place-items:center;background:conic-gradient(var(--c) calc(var(--p)*1%), #EFE6D8 0)}
+.ring div{width:116px;height:116px;border-radius:50%;background:#fff;display:grid;place-items:center;text-align:center}
+.ring b{font-family:"Baloo 2";font-size:34px;line-height:1}
+.ring small{font-weight:800;color:var(--ink-soft)}
+.lvltext h2{font-size:30px}
+.lvltext .badge{display:inline-block;color:#fff;border-radius:99px;padding:3px 14px;font-weight:800;font-size:14px;margin-bottom:6px}
+.lvltext p{margin:.3em 0;max-width:460px}
+.meta{color:var(--ink-soft);font-weight:700;font-size:14px}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.card{background:#fff;border:2px solid var(--line);border-radius:var(--radius);padding:18px 20px;box-shadow:var(--shadow);margin-bottom:18px}
+.card h3{font-size:24px;margin-bottom:10px}
+.srow{display:grid;grid-template-columns:110px 1fr auto;gap:10px;align-items:center;margin:9px 0;font-weight:700}
+.srow .sb{height:14px;background:#EFE6D8;border-radius:99px;overflow:hidden}
+.srow .sb i{display:block;height:100%;border-radius:99px}
+.pill{font-size:12px;font-weight:800;border-radius:99px;padding:2px 9px;white-space:nowrap;text-align:center;color:#fff}
+.work{border-left:6px solid var(--warn);background:#FFF8E6;border-radius:12px;padding:12px 14px;margin:10px 0}
+.work h4{font-size:19px}
+.work ul{margin:.3em 0 .3em 1.1em;padding:0}
+.work p{margin:.3em 0}
+details.rev{background:#fff;border:2px solid var(--line);border-radius:var(--radius);margin-bottom:12px;box-shadow:var(--shadow)}
+details.rev summary{cursor:pointer;padding:14px 18px;font-family:"Baloo 2";font-weight:700;font-size:20px;list-style:none;display:flex;justify-content:space-between;align-items:center}
+details.rev summary::-webkit-details-marker{display:none}
+details.rev summary:after{content:"▾";font-size:18px}
+details.rev[open] summary:after{content:"▴"}
+.ritem{border-top:2px dashed var(--line);padding:12px 18px}
+.ritem .rp{font-weight:700}
+.ritem .rq{font-style:italic;color:var(--ink-soft);margin:.2em 0}
+.ans{display:inline-block;border-radius:10px;padding:2px 10px;font-weight:700;margin:3px 0}
+.ans.y{background:var(--good-bg);color:#17734A}
+.ans.n{background:var(--bad-bg);color:#A3242F}
+.ans.c{background:#E9F2FF;color:#1F4F96}
+.why{font-size:15px;color:var(--ink-soft);margin-top:4px}
+.skilltag{font-size:12px;font-weight:800;background:#F1ECFF;color:var(--purple);border-radius:99px;padding:1px 8px;margin-left:6px;white-space:nowrap}
+
+@media (max-width:880px){
+  .layout.reading{display:block}
+  .passage{position:relative;top:0;max-height:none;margin-bottom:18px}
+  .grid2{grid-template-columns:1fr}
+}
+@media (max-width:560px){
+  body{font-size:16px}
+  .brand{font-size:16px}.brand em{display:none}
+  .char{width:80px;flex-basis:80px}
+  .sechead h2{font-size:27px}
+  .srow{grid-template-columns:84px 1fr auto;font-size:14px}
+  #buddy .mini{width:54px}
+}
+@media print{
+  .topbar,.nav,#buddy,.noprint{display:none!important}
+  body{background:#fff}
+  details.rev{break-inside:avoid}
+  .card,.level,details.rev{box-shadow:none}
+  .char svg,.crew svg{animation:none}
+}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<header class="topbar hidden" id="topbar">
+  <div class="wrap">
+    <div class="brand">Ready for <span>Year 6?</span> <em style="font-style:normal;color:var(--ink-soft);font-weight:600">Reading Check</em></div>
+    <div class="prog"><div class="bar"><i id="barfill"></i></div><span class="pcount" id="pcount">0/0</span></div>
+    <span class="timer" id="timer" title="Time spent">⏱ 0:00</span>
+  </div>
+</header>
+
+<main id="app" class="wrap"></main>
+
+<div id="buddy" aria-live="polite"><div class="say" id="buddySay">Saved!</div><div class="mini" id="buddyChar"></div></div>
+<div id="modal" class="hidden" role="dialog" aria-modal="true"><div class="box" id="modalBox"></div></div>
+
+<script>
+/* =========================================================
+   Cute SVG characters
+   ========================================================= */
+const CHARS = {
+owl: { name:"Ollie the Owl", color:"#7A5CCB", svg:`<svg viewBox="0 0 120 120" aria-hidden="true">
+  <path d="M28 46 L30 14 L50 34Z" fill="#6C4FBE"/><path d="M92 46 L90 14 L70 34Z" fill="#6C4FBE"/>
+  <ellipse cx="60" cy="70" rx="38" ry="42" fill="#8F72E0"/>
+  <ellipse cx="25" cy="80" rx="10" ry="21" fill="#6C4FBE" transform="rotate(14 25 80)"/>
+  <ellipse cx="95" cy="80" rx="10" ry="21" fill="#6C4FBE" transform="rotate(-14 95 80)"/>
+  <ellipse cx="60" cy="88" rx="23" ry="23" fill="#E9E1FF"/>
+  <path d="M49 82q4 4 8 0M63 82q4 4 8 0M56 93q4 4 8 0" stroke="#C3B4F5" stroke-width="2.4" fill="none" stroke-linecap="round"/>
+  <circle cx="44" cy="54" r="15" fill="#fff"/><circle cx="76" cy="54" r="15" fill="#fff"/>
+  <circle cx="46" cy="56" r="7.5" fill="#2B2140"/><circle cx="74" cy="56" r="7.5" fill="#2B2140"/>
+  <circle cx="48.6" cy="53" r="2.6" fill="#fff"/><circle cx="76.6" cy="53" r="2.6" fill="#fff"/>
+  <path d="M54 66 L66 66 L60 75Z" fill="#FFB547"/>
+  <ellipse cx="30" cy="72" rx="5" ry="3" fill="#FF9AB5" opacity=".8"/><ellipse cx="90" cy="72" rx="5" ry="3" fill="#FF9AB5" opacity=".8"/>
+  <ellipse cx="48" cy="111" rx="7" ry="4" fill="#FFB547"/><ellipse cx="72" cy="111" rx="7" ry="4" fill="#FFB547"/>
+  <rect x="38" y="18" width="44" height="7" rx="2" fill="#2B2140" transform="rotate(-4 60 22)"/><path d="M60 8 L84 17 L60 25 L36 17Z" fill="#2B2140"/><path d="M80 17 L82 30" stroke="#FFD166" stroke-width="2.5"/><circle cx="82" cy="31" r="3" fill="#FFD166"/>
+</svg>`},
+fox: { name:"Fizz the Fox", color:"#F57C2B", svg:`<svg viewBox="0 0 120 120" aria-hidden="true">
+  <path d="M20 56 L25 8 L55 36Z" fill="#E8691C"/><path d="M100 56 L95 8 L65 36Z" fill="#E8691C"/>
+  <path d="M29 44 L30 21 L46 37Z" fill="#FFD3B5"/><path d="M91 44 L90 21 L74 37Z" fill="#FFD3B5"/>
+  <path d="M14 60 Q16 28 60 26 Q104 28 106 60 Q102 100 60 112 Q18 100 14 60Z" fill="#FF8A3D"/>
+  <path d="M28 76 Q60 58 92 76 Q86 106 60 112 Q34 106 28 76Z" fill="#FFF6EE"/>
+  <ellipse cx="43" cy="62" rx="6.5" ry="8.5" fill="#2B2140"/><ellipse cx="77" cy="62" rx="6.5" ry="8.5" fill="#2B2140"/>
+  <circle cx="45.5" cy="58.5" r="2.4" fill="#fff"/><circle cx="79.5" cy="58.5" r="2.4" fill="#fff"/>
+  <ellipse cx="60" cy="81" rx="7.5" ry="5.5" fill="#2B2140"/><ellipse cx="58" cy="79" rx="2.2" ry="1.4" fill="#fff" opacity=".7"/>
+  <path d="M51 91 Q60 99 69 91" stroke="#2B2140" stroke-width="3" fill="none" stroke-linecap="round"/>
+  <ellipse cx="29" cy="76" rx="6" ry="4" fill="#FF6F91" opacity=".55"/><ellipse cx="91" cy="76" rx="6" ry="4" fill="#FF6F91" opacity=".55"/>
+</svg>`},
+ladybird: { name:"Dot the Ladybird", color:"#E8414F", svg:`<svg viewBox="0 0 120 120" aria-hidden="true">
+  <path d="M52 20 Q46 6 36 6" stroke="#2B2140" stroke-width="3" fill="none" stroke-linecap="round"/><circle cx="35" cy="6" r="4.5" fill="#2B2140"/>
+  <path d="M68 20 Q74 6 84 6" stroke="#2B2140" stroke-width="3" fill="none" stroke-linecap="round"/><circle cx="85" cy="6" r="4.5" fill="#2B2140"/>
+  <circle cx="60" cy="76" r="40" fill="#FF4D5E"/>
+  <ellipse cx="44" cy="62" rx="10" ry="6" fill="#fff" opacity=".25" transform="rotate(-30 44 62)"/>
+  <path d="M60 44 L60 116" stroke="#2B2140" stroke-width="3"/>
+  <g fill="#2B2140"><circle cx="37" cy="72" r="7"/><circle cx="83" cy="72" r="7"/><circle cx="43" cy="97" r="6"/><circle cx="77" cy="97" r="6"/><circle cx="60" cy="108" r="4"/></g>
+  <circle cx="60" cy="40" r="24" fill="#2B2140"/>
+  <circle cx="51" cy="37" r="7.5" fill="#fff"/><circle cx="69" cy="37" r="7.5" fill="#fff"/>
+  <circle cx="52.5" cy="38.5" r="3.8" fill="#2B2140"/><circle cx="70.5" cy="38.5" r="3.8" fill="#2B2140"/>
+  <circle cx="54" cy="37" r="1.4" fill="#fff"/><circle cx="72" cy="37" r="1.4" fill="#fff"/>
+  <path d="M52 50 Q60 57 68 50" stroke="#fff" stroke-width="2.6" fill="none" stroke-linecap="round"/>
+  <circle cx="43" cy="48" r="3" fill="#FF8FA3"/><circle cx="77" cy="48" r="3" fill="#FF8FA3"/>
+</svg>`},
+worm: { name:"Wiggles the Bookworm", color:"#2FA36B", svg:`<svg viewBox="0 0 120 120" aria-hidden="true">
+  <circle cx="20" cy="88" r="12" fill="#57CC99"/><circle cx="36" cy="84" r="13" fill="#6BD6A8"/><circle cx="52" cy="84" r="13.5" fill="#57CC99"/><circle cx="66" cy="76" r="14" fill="#6BD6A8"/>
+  <path d="M8 100 Q32 92 58 100 L58 116 Q32 108 8 116Z" fill="#FFD166" stroke="#D99A00" stroke-width="2"/>
+  <path d="M112 100 Q88 92 62 100 L62 116 Q88 108 112 116Z" fill="#FFD166" stroke="#D99A00" stroke-width="2"/>
+  <path d="M16 104 Q32 99 50 104M70 104 Q88 99 104 104" stroke="#D99A00" stroke-width="1.5" fill="none"/>
+  <path d="M78 27 Q74 13 66 10" stroke="#2B2140" stroke-width="3" fill="none" stroke-linecap="round"/><circle cx="65" cy="10" r="4.5" fill="#FF6B6B"/>
+  <circle cx="82" cy="50" r="25" fill="#6BD6A8"/>
+  <circle cx="72" cy="47" r="8.5" fill="#fff" stroke="#2B2140" stroke-width="3"/><circle cx="93" cy="47" r="8.5" fill="#fff" stroke="#2B2140" stroke-width="3"/>
+  <path d="M80.5 47 L84.5 47" stroke="#2B2140" stroke-width="3"/>
+  <circle cx="73" cy="48" r="3.4" fill="#2B2140"/><circle cx="94" cy="48" r="3.4" fill="#2B2140"/>
+  <path d="M73 62 Q82 70 92 62" stroke="#2B2140" stroke-width="3" fill="none" stroke-linecap="round"/>
+  <circle cx="64" cy="59" r="3.5" fill="#FF8FA3"/><circle cx="101" cy="59" r="3.5" fill="#FF8FA3"/>
+</svg>`}
+};
+
+/* =========================================================
+   Assessment content (all original examples)
+   ========================================================= */
+const SECTIONS = [
+{
+  id:"vocab", title:"Vocabulary", short:"Vocab", color:"#7A5CCB", guide:"owl",
+  tip:"Hoo-hoo! When a question asks what a word means, try <b>swapping each choice into the sentence</b>. The one that still makes sense is usually right. Look for clue words nearby too!",
+  workOn:"Read widely and keep a word book. When you meet a new word, look for clues in the sentence, then check it in a dictionary or thesaurus. Practise finding synonyms and spotting prefixes and suffixes (un-, dis-, -less, -ful).",
+  questions:[
+    {id:"v1", type:"mc", skill:"Synonyms", prompt:"Which word means the same as <b>gobbled</b>?", quote:"The hungry puppy gobbled his dinner in seconds.",
+      options:["nibbled","devoured","tasted","shared"], answer:1,
+      explain:"<i>Devoured</i> means ate quickly and greedily, just like <i>gobbled</i>. The words ‘in seconds’ are a clue."},
+    {id:"v2", type:"click", skill:"Finding a word with a given meaning", prompt:"Click the word that means <b>‘dark and a bit sad-looking’</b>.",
+      text:"The old castle was gloomy and damp, so we hurried out into the sunshine.", answer:"gloomy",
+      explain:"<i>Gloomy</i> means dark and dull. The contrast with ‘sunshine’ is a clue."},
+    {id:"v3", type:"mc", skill:"Words with more than one meaning", prompt:"What does <b>bark</b> mean in this sentence?", quote:"Mia ran her fingers over the rough bark of the old oak tree.",
+      options:["the sound a dog makes","the tough outer covering of a tree","to shout an order","a small boat"], answer:1,
+      explain:"Many words have more than one meaning. Here, ‘oak tree’ tells us it is the covering of a tree."},
+    {id:"v4", type:"click", skill:"Collective nouns", prompt:"Click the <b>collective noun</b> (a word for a group).",
+      text:"A swarm of bees buzzed busily around the flowers.", answer:"swarm",
+      explain:"A <i>swarm</i> is a group of insects. Other collective nouns: a flock of sheep, a pod of dolphins."},
+    {id:"v5", type:"mc", skill:"Prefixes & suffixes", prompt:"The word <b>fearless</b> ends with the suffix <b>-less</b>. What does <b>-less</b> mean?",
+      options:["full of","without","again","before"], answer:1,
+      explain:"<i>Fearless</i> = without fear. Compare <i>-ful</i>, which means ‘full of’ (fearful)."},
+    {id:"v6", type:"click", skill:"Verbs that show how something is done", prompt:"Click the verb that tells us Leo spoke <b>suddenly and quickly</b>.",
+      text:"Leo stared at the clock, took a breath and blurted out the answer.", answer:"blurted",
+      explain:"To <i>blurt</i> means to say something suddenly, without stopping to think."}
+  ]
+},
+{
+  id:"grammar", title:"Grammar", short:"Grammar", color:"#F57C2B", guide:"fox",
+  tip:"Word classes are all about the <b>job</b> a word does. The same word can be an adjective in one sentence and an adverb in another! Ask: is it <b>naming</b>, <b>doing</b> or <b>describing</b> – and describing what?",
+  workOn:"Revise word classes (noun, verb, adjective, adverb, pronoun) by asking what job a word is doing. Practise joining clauses with ‘and/but/so’ (compound) and ‘because/although/when’ (complex), and changing sentences between active and passive, and direct and reported speech.",
+  questions:[
+    {id:"g1", type:"mc", skill:"Word classes", prompt:"What word class is <b>fast</b> in this sentence?", quote:"Tom swims fast in every race.",
+      options:["noun","verb","adjective","adverb"], answer:3,
+      explain:"<i>Fast</i> tells us <b>how</b> Tom swims, so it describes the verb. That makes it an adverb. (In ‘a fast car’ it would be an adjective.)"},
+    {id:"g2", type:"mc", skill:"Sentence types", prompt:"What type of sentence is this?", quote:"I wanted to play outside, but it was raining.",
+      options:["simple sentence","compound sentence","complex sentence","command"], answer:1,
+      explain:"Two main clauses joined by <i>but</i> make a compound sentence."},
+    {id:"g3", type:"mc", skill:"Clauses", prompt:"Which part is the <b>subordinate clause</b>?", quote:"Although she was tired, Amy finished her homework.",
+      options:["Although she was tired","Amy finished her homework","finished her homework","she was tired, Amy"], answer:0,
+      explain:"‘Although she was tired’ starts with a subordinating conjunction and does not make sense on its own."},
+    {id:"g4", type:"click", skill:"Relative pronouns", prompt:"Click the <b>relative pronoun</b>.",
+      text:"The boy who lives next door has a shiny green bike.", answer:"who",
+      explain:"Relative pronouns (who, which, that, whose) add extra information about a noun. Here <i>who</i> tells us more about the boy."},
+    {id:"g5", type:"mc", skill:"Verb forms (tenses)", prompt:"Which verb form is underlined?", quote:"The children <u>were singing</u> loudly in the hall.",
+      options:["simple past","past continuous (progressive)","present perfect","future"], answer:1,
+      explain:"<i>was/were</i> + an <i>-ing</i> verb = past continuous. It shows an action that was going on for a while."},
+    {id:"g6", type:"mc", skill:"Active & passive voice", prompt:"Which sentence is written in the <b>passive voice</b>?",
+      options:["The dog chased the ball.","The ball was chased by the dog.","The dog is chasing the ball.","The dog will chase the ball."], answer:1,
+      explain:"In the passive, the thing the action happens to comes first: ‘The ball <b>was chased</b> by the dog.’"},
+    {id:"g7", type:"mc", skill:"Abstract nouns", prompt:"Which word is an <b>abstract noun</b>?",
+      options:["table","river","happiness","teacher"], answer:2,
+      explain:"Abstract nouns name feelings or ideas that you cannot see or touch, like happiness, courage or friendship."},
+    {id:"g8", type:"mc", skill:"Direct & reported speech", prompt:"Which sentence uses <b>reported</b> (indirect) speech?",
+      options:["“I’m starving,” said Ben.","Ben said that he was starving.","“Are you starving?” asked Ben.","“Ben, are you starving?”"], answer:1,
+      explain:"Reported speech tells us what someone said <b>without</b> speech marks, often using ‘that’."}
+  ]
+},
+{
+  id:"punct", title:"Punctuation", short:"Punctuation", color:"#E8414F", guide:"ladybird",
+  tip:"I’m Dot, and I’m covered in full stops! Punctuation marks are like <b>road signs</b> for readers. A colon says ‘here comes something!’, a semi-colon links two closely related ideas, and commas give a little pause.",
+  workOn:"Learn the job of each punctuation mark: colons introduce lists or explanations; semi-colons join two related main clauses; commas separate list items and follow fronted adverbials; apostrophes show belonging or missing letters.",
+  questions:[
+    {id:"p1", type:"mc", skill:"Colons", prompt:"Why is a colon <b>( : )</b> used here?", quote:"We packed everything we needed for the picnic: sandwiches, apples, juice and cake.",
+      options:["to show a question","to introduce a list","to show someone is speaking","to end the sentence"], answer:1,
+      explain:"The colon introduces the list of things that were packed."},
+    {id:"p2", type:"mc", skill:"Semi-colons", prompt:"Why is a semi-colon <b>( ; )</b> used here?", quote:"The sun was shining; the children ran outside to play.",
+      options:["to join two closely related main clauses","to introduce a list","to show something belongs to someone","to show missing letters"], answer:0,
+      explain:"Both halves could be sentences on their own, and they are closely linked, so a semi-colon joins them."},
+    {id:"p3", type:"multi", skill:"Commas", prompt:"Commas are used in <b>two</b> different ways in this sentence. Which two?", quote:"After lunch, we put on our coats, hats, scarves and gloves.",
+      options:["after a fronted adverbial (an opening phrase)","to separate items in a list","to show direct speech","to turn the sentence into a question"], answer:[0,1],
+      explain:"The first comma comes after the opening phrase ‘After lunch’. The others separate the items in the list."},
+    {id:"p4", type:"mc", skill:"Apostrophes", prompt:"What does the apostrophe in <b>dog’s</b> show?", quote:"The dog’s bowl was empty.",
+      options:["that letters are missing","that the bowl belongs to the dog","that there are lots of dogs","that someone is speaking"], answer:1,
+      explain:"This is an apostrophe for possession: the bowl belongs to the dog."}
+  ]
+},
+{
+  id:"figs", title:"Figures of Speech", short:"Figures", color:"#2FA36B", guide:"worm",
+  tip:"Hello, I’m Wiggles! Writers use figures of speech to paint pictures in your head. A <b>simile</b> compares using ‘like’ or ‘as’. A <b>metaphor</b> says something <i>is</i> something else. <b>Personification</b> gives human actions to things that aren’t human.",
+  workOn:"Make a ‘technique toolkit’ card: simile (like/as), metaphor (is), personification (human actions), onomatopoeia (sound words), alliteration (same starting sound), idiom (a saying that doesn’t mean exactly what it says). Spot them in your reading books.",
+  questions:[
+    {id:"f1", type:"mc", skill:"Similes", prompt:"Which sentence contains a <b>simile</b>?",
+      options:["The snow was a thick white blanket.","The snow was as soft as a pillow.","The snow danced across the field.","Silent snowflakes settled slowly."], answer:1,
+      explain:"A simile compares two things using <i>like</i> or <i>as</i>: ‘as soft as a pillow’."},
+    {id:"f2", type:"mc", skill:"Metaphors", prompt:"Which technique is used here?", quote:"After lunch, the classroom was a zoo.",
+      options:["simile","metaphor","onomatopoeia","alliteration"], answer:1,
+      explain:"The classroom was not really a zoo. The writer says it <b>is</b> one to show how noisy and wild it was. That is a metaphor."},
+    {id:"f3", type:"click", skill:"Onomatopoeia", prompt:"Click the example of <b>onomatopoeia</b> (a word that sounds like the noise it describes).",
+      text:"In the quiet kitchen, the old kettle began to hiss.", answer:"hiss",
+      explain:"<i>Hiss</i> sounds like the noise it describes."},
+    {id:"f4", type:"mc", skill:"Personification", prompt:"Which sentence uses <b>personification</b>?",
+      options:["The wind whistled a lonely tune.","The wind was very strong today.","The wind was like a giant’s breath.","The wind blew the leaves away."], answer:0,
+      explain:"Wind can’t really whistle a tune or feel lonely. These are human things, so this is personification. (‘Like a giant’s breath’ is a simile.)"},
+    {id:"f5", type:"mc", skill:"Idioms", prompt:"Mum said learning to ride a bike was <b>‘a piece of cake’</b>. What does this idiom mean?",
+      options:["It was very easy.","It was delicious.","It was a reward.","It was messy."], answer:0,
+      explain:"An idiom is a saying that doesn’t mean exactly what the words say. ‘A piece of cake’ means very easy."},
+    {id:"f6", type:"mc", skill:"Alliteration", prompt:"Which phrase uses <b>alliteration</b>?",
+      options:["six slippery snails slid","a big red bus","the cat sat on the mat","as quick as a flash"], answer:0,
+      explain:"Alliteration repeats the same starting sound in words close together: <b>s</b>ix <b>s</b>lippery <b>s</b>nails <b>s</b>lid."}
+  ]
+},
+{
+  id:"fiction", title:"Fiction: Writer’s Techniques", short:"Fiction", color:"#3A7BD5", guide:"fox",
+  tip:"Story time! Read the extract <b>before</b> you answer. When a question asks <b>why</b> the writer did something, think about how it makes <i>you</i> feel: excited, worried or curious? Writers choose every word on purpose!",
+  workOn:"When you read stories, stop and ask ‘Why did the writer do that?’ Notice short sentences and one-line paragraphs (tension), repetition (routine or emphasis), questions to the reader, and what characters do compared with what they say. Back up your ideas with evidence from the text.",
+  passage:{label:"Read this story extract", title:"The Missing Key", html:`
+    <p>Every Saturday, Nana and I fed the ducks at Willow Pond. Every Saturday, she wore a tiny gold key on a red string around her neck. It was the key to Grandad’s old music box. But that Saturday was different.</p>
+    <p>The string was there. The key was not.</p>
+    <p>Nana’s face turned as pale as the clouds. She patted her pockets, then her coat, then her pockets again. “Don’t worry, Zara,” she said with a wobbly smile, but her hands were shaking.</p>
+    <p>Have you ever lost something really important? Then you’ll know how my stomach felt, like a stone sinking to the bottom of the pond.</p>
+    <p>A moment later, something glinted in the mud by the water’s edge. I crouched down. I reached out. Gold!</p>`},
+  questions:[
+    {id:"r1", type:"mc", skill:"Repetition for effect", prompt:"Why does the writer repeat the words <b>Every Saturday</b>?",
+      options:["to show that this was a regular routine","to tell us that it was the weekend","because the narrator forgot she had said it","to make the story longer"], answer:0,
+      explain:"Repetition shows that things always happened the same way. So when ‘that Saturday was different’, we notice the change!"},
+    {id:"r2", type:"mc", skill:"Paragraphs & short sentences", prompt:"<i>The string was there. The key was not.</i> Why are these short sentences in a paragraph on their own?",
+      options:["to make the surprising moment stand out and build tension","to describe the colour of the string","because the writer ran out of space","to introduce a new character"], answer:0,
+      explain:"A short, one-line paragraph makes the reader pause. The shock stands out and builds tension."},
+    {id:"r3", type:"mc", skill:"Inferring character feelings", prompt:"Which detail shows that Nana is <b>more worried than she says</b>?",
+      options:["she fed the ducks","her hands were shaking","she wore the key on a red string","she called Zara by her name"], answer:1,
+      explain:"She <i>says</i> ‘Don’t worry’, but her shaking hands show how she really feels. Actions can tell us more than words."},
+    {id:"r4", type:"mc", skill:"Addressing the reader", prompt:"<i>Have you ever lost something really important?</i> Why does the writer ask the reader a question?",
+      options:["to talk directly to the reader so they imagine the feeling","because the narrator needs an answer","to give the reader some facts","to show that the story is ending"], answer:0,
+      explain:"Talking straight to the reader makes us think of our own experiences, so we understand how Zara feels."},
+    {id:"r5", type:"mc", skill:"Explaining imagery", prompt:"<i>…like a stone sinking to the bottom of the pond.</i> What does this simile tell us about how Zara felt?",
+      options:["excited and happy","heavy and sick with worry","tired and sleepy","cross and angry"], answer:1,
+      explain:"A sinking stone feels heavy and goes down, just like a ‘sinking’ worried feeling in your stomach."},
+    {id:"r6", type:"mc", skill:"Linking events over time", prompt:"Which phrase moves the story on <b>in time</b>?",
+      options:["A moment later","by the water’s edge","in the mud","something glinted"], answer:0,
+      explain:"‘A moment later’ is an adverbial of time. It links events and moves the story forward."}
+  ]
+},
+{
+  id:"nonfiction", title:"Non-fiction: Reading for Information", short:"Non-fiction", color:"#16A3A0", guide:"owl",
+  tip:"Non-fiction is full of facts! Look at <b>how the page is laid out</b>. Titles, subheadings and bullet points all have a job. And remember: a <b>fact</b> can be proved, but an <b>opinion</b> is what someone thinks or feels.",
+  workOn:"Read information texts such as leaflets, encyclopaedia pages and news reports. For each feature (title, subheading, bullet points, questions) say what job it does. Sort sentences into facts and opinions, and work out the writer’s purpose: to inform, persuade, instruct or entertain.",
+  passage:{label:"Read this information text", title:"Hedgehogs: Night-time Garden Visitors", html:`
+    <h4>What do hedgehogs look like?</h4>
+    <p>Hedgehogs are small mammals. Their backs are covered in around 5,000 sharp spines. When they are frightened, they roll into a tight ball.</p>
+    <h4>What do they eat?</h4>
+    <p>Hedgehogs are mostly active at night. They hunt for:</p>
+    <ul><li>beetles</li><li>worms</li><li>slugs and snails</li></ul>
+    <p>Hedgehogs are the best visitors any garden could have!</p>
+    <h4>How can you help?</h4>
+    <p>Did you know that a hedgehog can travel up to two kilometres in one night? Sadly, high fences often block their way. Ask an adult to cut a small hole, about the size of a CD, at the bottom of your fence so hedgehogs can pass through safely.</p>`},
+  questions:[
+    {id:"n1", type:"mc", skill:"Text features: subheadings", prompt:"Why has the writer used <b>subheadings</b>?",
+      options:["to tell the reader what each section is about, so information is easy to find","to make the text look colourful","to tell a story","to show the writer’s opinion"], answer:0,
+      explain:"Subheadings tell you what each section is about, so you can find information quickly."},
+    {id:"n2", type:"mc", skill:"Text features: bullet points", prompt:"Why are <b>bullet points</b> used for what hedgehogs eat?",
+      options:["to separate each item clearly in a list","to show they are the most important words in the text","to show that these are opinions","to ask the reader a question"], answer:0,
+      explain:"Bullet points split a list into separate items so each one is clear."},
+    {id:"n3", type:"mc", skill:"Fact & opinion", prompt:"Which sentence is an <b>opinion</b>?",
+      options:["Hedgehogs are small mammals.","Hedgehogs are mostly active at night.","Hedgehogs are the best visitors any garden could have!","A hedgehog can travel up to two kilometres in one night."], answer:2,
+      explain:"‘The best visitors’ is what the writer thinks. It cannot be proved, so it is an opinion."},
+    {id:"n4", type:"click", skill:"Finding a word with a given meaning", prompt:"Click the word that means <b>‘scared’</b>.",
+      text:"When they are frightened, they roll into a tight ball.", answer:"frightened",
+      explain:"<i>Frightened</i> is a synonym for scared."},
+    {id:"n5", type:"mc", skill:"Inference", prompt:"Why might high fences be a problem for hedgehogs?",
+      options:["They stop hedgehogs travelling far to find food.","Hedgehogs like to climb them.","They make the garden too sunny.","Hedgehogs eat the wood."], answer:0,
+      explain:"The text says hedgehogs travel a long way at night and fences ‘block their way’. We can infer that this makes it harder for them to find food."},
+    {id:"n6", type:"mc", skill:"Writer’s purpose", prompt:"What is the <b>main purpose</b> of this text?",
+      options:["to entertain with a made-up story","to inform readers about hedgehogs and how to help them","to persuade people to buy a pet hedgehog","to give instructions for a recipe"], answer:1,
+      explain:"It gives facts about hedgehogs and some advice on helping them, so its main purpose is to inform."}
+  ]
+}
+];
+
+const ALLQ = SECTIONS.flatMap((s,si)=>s.questions.map(q=>Object.assign(q,{si})));
+const TOTAL = ALLQ.length;
+ALLQ.forEach((q,i)=>q.n=i+1);
+const QMAP = Object.fromEntries(ALLQ.map(q=>[q.id,q]));
+
+/* =========================================================
+   State (saved in localStorage)
+   ========================================================= */
+const STORE = "preY6ReadingCheck_v1";
+function fresh(){ return {name:"", answers:{}, section:-1, elapsed:0, finished:false, finishedAt:null}; }
+function load(){ try{ const s=JSON.parse(localStorage.getItem(STORE)); if(s && typeof s==="object" && s.answers) return Object.assign(fresh(), s); }catch(e){} return null; }
+let state = load() || fresh();
+let storageOK = true;
+function save(){ try{ localStorage.setItem(STORE, JSON.stringify(state)); }catch(e){ storageOK=false; } }
+
+const $ = s=>document.querySelector(s);
+const app = $("#app");
+const esc = s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const strip = s=>String(s).replace(/<[^>]+>/g,"");
+const LETTERS = "ABCDE";
+
+/* Click-a-word helpers */
+const tokens = t=>t.split(" ");
+const core = w=>w.replace(/[^A-Za-z’'\-]/g,"").replace(/^[’']+|[’']+$/g,"");
+
+function isAnswered(q){ const a=state.answers[q.id]; if(a==null) return false; if(q.type==="multi") return a.length===q.answer.length; return true; }
+function partial(q){ const a=state.answers[q.id]; return q.type==="multi" && a && a.length>0 && a.length<q.answer.length; }
+function isCorrect(q){
+  const a=state.answers[q.id]; if(a==null) return false;
+  if(q.type==="mc") return a===q.answer;
+  if(q.type==="multi") return a.length===q.answer.length && [...a].sort().join()===[...q.answer].sort().join();
+  if(q.type==="click") return core(tokens(q.text)[a]||"").toLowerCase()===q.answer.toLowerCase();
+  return false;
+}
+function answerText(q, a){
+  if(a==null || (Array.isArray(a)&&!a.length)) return null;
+  if(q.type==="mc") return strip(q.options[a]);
+  if(q.type==="multi") return a.map(i=>strip(q.options[i])).join(" + ");
+  if(q.type==="click") return core(tokens(q.text)[a]||"");
+}
+function correctText(q){
+  if(q.type==="mc") return strip(q.options[q.answer]);
+  if(q.type==="multi") return q.answer.map(i=>strip(q.options[i])).join(" + ");
+  return q.answer;
+}
+const answeredCount = ()=>ALLQ.filter(isAnswered).length;
+
+/* =========================================================
+   Header / timer
+   ========================================================= */
+function fmt(sec){ const m=Math.floor(sec/60), s=sec%60; return m+":"+String(s).padStart(2,"0"); }
+function updateHeader(){
+  const n=answeredCount();
+  $("#barfill").style.width=(n/TOTAL*100)+"%";
+  $("#pcount").textContent=n+"/"+TOTAL+" answered";
+  $("#timer").textContent="⏱ "+fmt(state.elapsed);
+}
+setInterval(()=>{
+  if(state.section>=0 && !state.finished && !document.hidden){
+    state.elapsed++; $("#timer").textContent="⏱ "+fmt(state.elapsed);
+    if(state.elapsed%5===0) save();
+  }
+},1000);
+window.addEventListener("pagehide", save);
+document.addEventListener("visibilitychange", ()=>{ if(document.hidden) save(); });
+
+/* =========================================================
+   Screens
+   ========================================================= */
+function guideHTML(key, html){
+  const c=CHARS[key];
+  return `<div class="guide"><div class="char">${c.svg}</div><div class="bubble"><b class="who">${c.name} says…</b><p>${html}</p></div></div>`;
+}
+
+function renderStart(){
+  $("#topbar").classList.add("hidden");
+  const n=answeredCount();
+  const resume = n>0 || state.section>=0;
+  app.innerHTML = `
+  <section class="hero">
+    <h1>Ready for <span>Year 6?</span></h1>
+    <div class="sub">English Reading Skills Check</div>
+    <div class="crew">
+      ${["owl","fox","ladybird","worm"].map(k=>`<figure>${CHARS[k].svg}<figcaption>${CHARS[k].name.split(" ")[0]}</figcaption></figure>`).join("")}
+    </div>
+  </section>
+  <div class="panel">
+    ${resume?`<div class="welcome">👋 Welcome back${state.name?", "+esc(state.name):""}! You have answered <b>${n} of ${TOTAL}</b> questions. Your answers were saved.</div>`:""}
+    <p style="margin-top:0"><b>Hi there!</b> We’re your reading buddies. We’ll guide you through <b>${TOTAL} short questions</b> in <b>6 parts</b>:</p>
+    <ul>
+      ${SECTIONS.map(s=>`<li><b style="color:${s.color}">${s.title}</b> (${s.questions.length} questions)</li>`).join("")}
+    </ul>
+    <p>⏱ It takes about <b>10–15 minutes</b>. Just click your answers. There is no rush! 💾 Your answers <b>save automatically</b>, so if the page closes, just open it again and carry on. ✅ You’ll see your answers, your level and the skills to practise at the end.</p>
+    <div class="field"><label for="nm">What’s your name?</label><input id="nm" maxlength="40" autocomplete="off" placeholder="Type your first name" value="${esc(state.name)}"></div>
+    <div class="row">
+      <button class="btn primary" id="go">${resume?"Continue ▶":"Let’s start! ▶"}</button>
+      ${resume?`<button class="btn ghost" id="restart">Start again</button>`:""}
+    </div>
+  </div>`;
+  const nm=$("#nm");
+  nm.addEventListener("input",()=>{state.name=nm.value.trim(); save();});
+  nm.addEventListener("keydown",e=>{ if(e.key==="Enter") $("#go").click(); });
+  $("#go").onclick=()=>{
+    state.name=nm.value.trim();
+    if(!state.name){ nm.focus(); nm.style.borderColor="var(--red)"; nm.placeholder="Please type your name first"; return; }
+    goSection(state.section>=0?state.section:0);
+  };
+  if(resume) $("#restart").onclick=confirmRestart;
+}
+
+function stepsHTML(cur){
+  return `<nav class="steps" aria-label="Sections">${SECTIONS.map((s,i)=>{
+    const a=s.questions.filter(isAnswered).length, done=a===s.questions.length;
+    return `<button class="step ${i===cur?"on":""} ${done?"done":""}" data-step="${i}"><span class="dot" style="background:${s.color}">${done?"✓":i+1}</span>${s.short} <small>${a}/${s.questions.length}</small></button>`;
+  }).join("")}</nav>`;
+}
+
+function qHTML(q){
+  const a=state.answers[q.id];
+  let body="";
+  if(q.quote) body+=`<blockquote class="quote">${q.quote}</blockquote>`;
+  if(q.type==="mc"||q.type==="multi"){
+    if(q.type==="multi") body+=`<div class="note">✌️ Choose TWO answers.</div>`;
+    body+=`<div class="opts" role="group">${q.options.map((o,i)=>{
+      const on = q.type==="mc" ? a===i : Array.isArray(a)&&a.includes(i);
+      return `<button class="opt" data-q="${q.id}" data-i="${i}" aria-pressed="${on}"><span class="let">${LETTERS[i]}</span><span>${o}</span></button>`;
+    }).join("")}</div>`;
+  } else if(q.type==="click"){
+    body+=`<div class="clicktext">${tokens(q.text).map((t,i)=> core(t)
+      ? `<button class="w" data-q="${q.id}" data-i="${i}" aria-pressed="${a===i}">${t}</button>`
+      : `<span>${t}</span>`).join(" ")}</div>`;
+  }
+  const status = isAnswered(q) ? `<span class="ok">✓ saved</span>` : partial(q) ? `<span class="ok" style="color:var(--orange)">pick one more</span>` : "";
+  return `<div class="q ${isAnswered(q)?"answered":""}" id="q-${q.id}"><div class="qnum"><span>Question ${q.n}</span>${status}</div><p class="prompt">${q.prompt}</p>${body}</div>`;
+}
+
+function goSection(i){
+  state.section=i; save();
+  renderSection(i);
+  window.scrollTo({top:0,left:0,behavior:"instant"});
+}
+
+function renderSection(i){
+  const s=SECTIONS[i];
+  document.documentElement.style.setProperty("--accent", s.color);
+  $("#topbar").classList.remove("hidden");
+  updateHeader();
+  const last = i===SECTIONS.length-1;
+  const qs = s.questions.map(qHTML).join("");
+  const main = s.passage
+    ? `<div class="layout reading"><aside class="passage"><div class="label">${s.passage.label}</div><h3>${s.passage.title}</h3>${s.passage.html}</aside><div>${qs}</div></div>`
+    : `<div class="layout">${qs}</div>`;
+  app.innerHTML = `
+    ${stepsHTML(i)}
+    <div class="sechead"><span class="tag">Part ${i+1} of ${SECTIONS.length}</span><h2>${s.title}</h2></div>
+    ${guideHTML(s.guide, s.tip)}
+    ${main}
+    <div class="nav">
+      <button class="btn ghost" id="back">◀ ${i===0?"Home":"Back"}</button>
+      <button class="btn ${last?"go":"primary"}" id="next">${last?"Finish & see my results 🎉":"Next part ▶"}</button>
+    </div>`;
+  $("#back").onclick=()=>{ if(i===0){ state.section=-1; save(); renderStart(); } else goSection(i-1); };
+  $("#next").onclick=()=>{ last ? tryFinish() : goSection(i+1); };
+}
+
+/* Answer clicks (event delegation) */
+app.addEventListener("click", e=>{
+  const st=e.target.closest("[data-step]");
+  if(st){ goSection(+st.dataset.step); return; }
+  const b=e.target.closest("[data-q]");
+  if(!b) return;
+  const q=QMAP[b.dataset.q], i=+b.dataset.i;
+  if(q.type==="mc"||q.type==="click") state.answers[q.id]=i;
+  else if(q.type==="multi"){
+    let a=Array.isArray(state.answers[q.id])?[...state.answers[q.id]]:[];
+    if(a.includes(i)) a=a.filter(x=>x!==i); else { a.push(i); if(a.length>q.answer.length) a.shift(); }
+    state.answers[q.id]=a;
+  }
+  save();
+  const card=$("#q-"+q.id);
+  card.outerHTML=qHTML(q);
+  const nav=app.querySelector(".steps"); if(nav) nav.outerHTML=stepsHTML(state.section);
+  updateHeader();
+  if(isAnswered(q)) cheer();
+});
+
+/* Buddy pop-up encouragement (never reveals right/wrong) */
+const CHEERS=["Answer saved!","Nice one, keep going!","Got it! ✔","You’re doing great!","Super focus!","Onwards!","Brilliant, next one!","Keep it up!"];
+let cheerT;
+function cheer(){
+  const s=SECTIONS[state.section]; if(!s) return;
+  $("#buddyChar").innerHTML=CHARS[s.guide].svg;
+  $("#buddySay").textContent=CHEERS[Math.floor(Math.random()*CHEERS.length)];
+  const b=$("#buddy"); b.classList.add("show");
+  clearTimeout(cheerT); cheerT=setTimeout(()=>b.classList.remove("show"),1500);
+}
+
+/* Modal */
+function modal(html, buttons){
+  $("#modalBox").innerHTML=html+`<div class="row">${buttons.map((b,i)=>`<button class="btn ${b.cls||""}" data-m="${i}">${b.label}</button>`).join("")}</div>`;
+  $("#modal").classList.remove("hidden");
+  $("#modalBox").querySelectorAll("[data-m]").forEach(el=>el.onclick=()=>{ $("#modal").classList.add("hidden"); const f=buttons[+el.dataset.m].action; f&&f(); });
+}
+function confirmRestart(){
+  modal(`<h3>Start again?</h3><p>This will clear all ${answeredCount()} saved answers. Are you sure?</p>`,
+    [{label:"Keep my answers",cls:"primary"},{label:"Yes, start again",cls:"ghost",action:()=>{ state=fresh(); save(); document.documentElement.style.setProperty("--accent","#7A5CCB"); renderStart(); window.scrollTo({top:0,left:0,behavior:"instant"});} }]);
+}
+function tryFinish(){
+  const missing=ALLQ.filter(q=>!isAnswered(q));
+  if(missing.length){
+    const first=missing[0];
+    modal(`<h3>Wait a moment! ✋</h3><p>You still have <b>${missing.length}</b> question${missing.length>1?"s":""} without an answer (${missing.slice(0,8).map(q=>"Q"+q.n).join(", ")}${missing.length>8?"…":""}). Unanswered questions will be marked wrong.</p>`,
+      [{label:"Go back and answer",cls:"primary",action:()=>{ goSection(first.si); setTimeout(()=>{ const el=$("#q-"+first.id); if(el) el.scrollIntoView({behavior:"smooth",block:"center"}); },60);} },
+       {label:"Finish anyway",cls:"ghost",action:finish}]);
+  } else finish();
+}
+function finish(){ state.finished=true; state.finishedAt=new Date().toISOString(); save(); renderResults(); window.scrollTo({top:0,left:0,behavior:"instant"}); }
+
+/* =========================================================
+   Results
+   ========================================================= */
+function levelFor(p){
+  if(p>=90) return {name:"Year 6 Ready: Star Reader", badge:"Working above Year 5 level", color:"#2FA36B", guide:"worm",
+    msg:"WOW! You have a really strong toolkit of reading skills. You are ready for Year 6 and can take on extra challenge, like longer books and harder vocabulary."};
+  if(p>=75) return {name:"Year 6 Ready", badge:"Secure at end of Year 5", color:"#3A7BD5", guide:"owl",
+    msg:"Great work! You are secure in most of the key skills. Polish the few areas below and you’ll be flying in Year 6."};
+  if(p>=55) return {name:"Almost Ready", badge:"Developing towards Year 6", color:"#E39B12", guide:"fox",
+    msg:"Good effort! You know lots already, but there are some gaps to close before Year 6. Use the tips below to practise little and often."};
+  return {name:"Building Up", badge:"Working towards Year 5 level", color:"#E8414F", guide:"ladybird",
+    msg:"Well done for finishing! Some of these skills are still new to you, and that’s OK. Practise the areas below, one at a time, with your teacher or at home."};
+}
+function rating(p){ return p>=80?{t:"Strong",c:"#2FA36B"}:p>=50?{t:"Getting there",c:"#E39B12"}:{t:"Needs work",c:"#E8414F"}; }
+
+function renderResults(){
+  $("#topbar").classList.add("hidden");
+  document.documentElement.style.setProperty("--accent","#7A5CCB");
+  const score=ALLQ.filter(isCorrect).length, pct=Math.round(score/TOTAL*100), L=levelFor(pct);
+  const secStats=SECTIONS.map(s=>{ const c=s.questions.filter(isCorrect).length; return {s, c, t:s.questions.length, p:Math.round(c/s.questions.length*100), missed:s.questions.filter(q=>!isCorrect(q))}; });
+  const weak=secStats.filter(x=>x.p<80).sort((a,b)=>a.p-b.p);
+  const strong=secStats.filter(x=>x.p>=80);
+  const date=state.finishedAt?new Date(state.finishedAt).toLocaleDateString("en-GB",{day:"numeric",month:"long",year:"numeric"}):"";
+
+  app.innerHTML=`
+  <div class="results">
+    <div style="height:22px"></div>
+    <h1>${state.name?esc(state.name)+"’s":"Your"} Results 🎉</h1>
+    <p class="meta" style="text-align:center">${date} · Time taken: ${fmt(state.elapsed)} · ${TOTAL} questions</p>
+    ${guideHTML(L.guide, L.msg)}
+    <div class="level">
+      <div class="ring" style="--p:${pct};--c:${L.color}"><div><span><b>${score}/${TOTAL}</b><br><small>${pct}%</small></span></div></div>
+      <div class="lvltext"><span class="badge" style="background:${L.color}">${L.badge}</span><h2>${L.name}</h2>
+        <p class="meta">Levels: 90%+ Star Reader · 75–89% Year 6 Ready · 55–74% Almost Ready · below 55% Building Up</p></div>
+    </div>
+
+    <div class="grid2">
+      <div class="card"><h3>📊 Score by skill area</h3>
+        ${secStats.map(x=>{const r=rating(x.p); return `<div class="srow"><span>${x.s.short}</span><div class="sb"><i style="width:${x.p}%;background:${x.s.color}"></i></div><span class="pill" style="background:${r.c}">${x.c}/${x.t} ${r.t}</span></div>`;}).join("")}
+      </div>
+      <div class="card"><h3>⭐ What you did well</h3>
+        ${strong.length?`<p>You were strong in: <b>${strong.map(x=>x.s.title).join(", ")}</b>.</p>`:`<p>You had a go at every part. That’s the first step!</p>`}
+        ${(()=>{ const got=[...new Set(ALLQ.filter(isCorrect).map(q=>q.skill))].slice(0,8); return got.length?`<p class="meta">Skills you got right include: ${got.join(" · ")}</p>`:""; })()}
+      </div>
+    </div>
+
+    <div class="card"><h3>🎯 Areas to work on</h3>
+      ${weak.length?weak.map(x=>`<div class="work" style="border-color:${x.s.color}">
+          <h4>${x.s.title} <span class="meta">(${x.c}/${x.t})</span></h4>
+          <p><b>Skills to practise:</b></p><ul>${[...new Set(x.missed.map(q=>q.skill))].map(k=>`<li>${k}</li>`).join("")}</ul>
+          <p>💡 <b>Tip:</b> ${x.s.workOn}</p></div>`).join("")
+        : `<p>No big gaps! 🎉 ${ALLQ.some(q=>!isCorrect(q))?"Check the few questions you missed below, then keep challenging yourself with harder books.":"A perfect score! Try reading more challenging books and explaining <i>why</i> writers make their choices."}</p>`}
+      ${weak.length?"":(()=>{ const m=ALLQ.filter(q=>!isCorrect(q)); return m.length?`<p class="meta">Quick fixes: ${[...new Set(m.map(q=>q.skill))].join(" · ")}</p>`:""; })()}
+    </div>
+
+    <h3 style="font-size:26px;margin:26px 0 10px">✅ Check your answers</h3>
+    ${secStats.map(x=>`<details class="rev" ${x.p<100?"open":""}><summary><span style="color:${x.s.color}">${x.s.title} – ${x.c}/${x.t}</span></summary>
+      ${x.s.questions.map(q=>{ const a=state.answers[q.id], ok=isCorrect(q), at=answerText(q,a);
+        return `<div class="ritem"><div class="rp">${ok?"✅":"❌"} Q${QMAP[q.id].n}. ${strip(q.prompt)} <span class="skilltag">${q.skill}</span></div>
+          ${q.quote?`<div class="rq">“${strip(q.quote)}”</div>`:q.text?`<div class="rq">“${q.text}”</div>`:""}
+          <div>Your answer: <span class="ans ${ok?"y":"n"}">${at?esc(at):"(no answer)"}</span>${ok?"":` &nbsp;Correct answer: <span class="ans c">${esc(correctText(q))}</span>`}</div>
+          <div class="why">💡 ${q.explain}</div></div>`; }).join("")}
+    </details>`).join("")}
+
+    <div class="row noprint" style="justify-content:center;margin:26px 0 60px">
+      <button class="btn primary" onclick="window.print()">🖨️ Print / save as PDF</button>
+      <button class="btn ghost" id="again">Start again</button>
+    </div>
+  </div>`;
+  $("#again").onclick=confirmRestart;
+}
+
+/* Boot */
+if(state.finished) renderResults();
+else if(state.section>=0 && state.name) renderSection(state.section);
+else renderStart();
+</script>
+</body>
+</html>
